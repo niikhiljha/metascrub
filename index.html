@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetaScrub — See what your file reveals. Remove it before you share.</title>
+<meta name="description" content="Extract file metadata, detect sensitive fields like GPS, author and device info, assess privacy risk, remove selected metadata and download a verified clean copy with a final report. Runs 100% in your browser — files are never uploaded.">
+<style>
+:root{--bg:#0b1116;--panel:#121c24;--panel2:#16242f;--line:#223746;--text:#e8f1f6;--muted:#9db4c2;--teal:#2dd4bf;--teal-d:#0d9488;--amber:#fbbf24;--red:#f87171;--orange:#fb923c;--green:#4ade80;--radius:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#134e4a55,transparent),radial-gradient(700px 420px at 0% 0%,#1e3a5f44,transparent),var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 64px}
+header{padding:34px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;letter-spacing:.2px}
+.logo span{color:var(--teal)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:#ffffff08}
+.badge b{color:var(--teal);font-weight:700}
+.hero{padding:26px 0 6px;max-width:760px}
+.hero h1{font-size:clamp(30px,5.4vw,48px);line-height:1.12;margin:0 0 14px;font-weight:850}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{color:var(--muted);font-size:17.5px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--teal-d);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;margin-bottom:9px}
+.step h3{margin:0 0 4px;font-size:14.5px}
+.step p{margin:0;color:var(--muted);font-size:12.8px;line-height:1.45}
+.drop{border:2px dashed #2c4a5e;border-radius:var(--radius);background:#0f1a23cc;padding:38px 20px;text-align:center;transition:.15s;cursor:pointer}
+.drop.over{border-color:var(--teal);background:#0d2b2a}
+.drop .big{font-size:19px;font-weight:750;margin:0 0 6px}
+.drop p{color:var(--muted);margin:0 0 16px;font-size:14px}
+.btn{display:inline-block;background:var(--teal-d);color:#fff;border:0;border-radius:11px;padding:12px 20px;font-size:15px;font-weight:750;cursor:pointer;text-decoration:none}
+.btn:hover{background:#0f766e}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--teal)}
+.samples{margin-top:16px;color:var(--muted);font-size:13.5px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer}
+.chip:hover{border-color:var(--teal)}
+#status{margin:16px 0 0;color:var(--amber);font-size:14.5px;min-height:22px;text-align:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:22px}
+.card h2{margin:0 0 4px;font-size:20px}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.summary{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.kv{font-size:14px}
+.kv div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #1b2c3a}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;text-align:right;word-break:break-all;font-weight:600}
+.riskbox{text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.riskscore{font-size:52px;font-weight:850;line-height:1}
+.risklevel{font-weight:800;letter-spacing:1.2px;font-size:13px;margin-top:4px}
+.riskbar{height:10px;border-radius:99px;background:#0b1116;margin:14px 0 8px;overflow:hidden}
+.riskbar i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.riskbox p{color:var(--muted);font-size:13px;margin:6px 0 0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar .sp{flex:1}
+.cat{margin:18px 0 8px;display:flex;align-items:center;gap:10px}
+.cat h3{margin:0;font-size:15px;text-transform:capitalize}
+.cat .cnt{color:var(--muted);font-size:12.5px}
+.cat button{background:none;border:0;color:var(--teal);cursor:pointer;font-size:12.5px;padding:0}
+.field{display:grid;grid-template-columns:26px 1fr auto;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#0f1a23;align-items:start}
+.field input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal-d)}
+.field .lab{font-weight:700;font-size:14.5px}
+.field .val{color:#cfe3ee;font-size:14px;word-break:break-word}
+.field .why{color:var(--muted);font-size:13px;margin-top:2px}
+.field .src{color:#6f8b9c;font-size:11.5px;margin-top:3px;text-transform:uppercase;letter-spacing:.6px}
+.sev{font-size:11px;font-weight:850;letter-spacing:.8px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.sev.critical{background:#7f1d1d;color:#fecaca}.sev.high{background:#7c2d12;color:#fed7aa}
+.sev.medium{background:#713f12;color:#fde68a}.sev.low{background:#164e63;color:#a5f3fc}.sev.info{background:#1f2937;color:#cbd5e1}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.actions .note{color:var(--muted);font-size:13px}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.report-grid h3{margin:0 0 8px;font-size:15px}
+.report-grid ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.report-grid li{margin:4px 0}
+.verify{border:1px solid #14532d;background:#052e16;border-radius:12px;padding:14px 16px;font-size:14.5px;margin-bottom:16px}
+.verify.warn{border-color:#713f12;background:#2a1a05}
+.beforeafter{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;font-size:15px}
+.pill{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 14px;font-weight:700}
+.arrow{color:var(--teal);font-weight:850}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.mini h3{margin:0 0 6px;font-size:15.5px}
+.mini p,.mini li{color:var(--muted);font-size:13.8px}
+.mini ul{margin:6px 0 0;padding-left:17px}
+footer{margin-top:44px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.hidden{display:none!important}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}.summary,.report-grid,.grid3{grid-template-columns:1fr}.field{grid-template-columns:26px 1fr}.sev{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Meta<span>Scrub</span></div>
+  <div class="badges"><span class="badge"><b>100% in-browser</b> · files never uploaded</span><span class="badge">JPG · PNG · PDF · DOCX · XLSX · PPTX · MP3</span></div>
+</header>
+
+<section class="hero">
+  <h1>See what your file reveals. <em>Remove it before you share.</em></h1>
+  <p>Photos carry GPS coordinates. Documents carry author names, company names and edit history. MetaScrub extracts that hidden metadata, scores the privacy risk, removes what you select, and hands back a verified clean copy with a final report.</p>
+</section>
+
+<section class="steps" aria-label="How it works">
+  <div class="step"><div class="n">1</div><h3>Metadata extraction</h3><p>EXIF, XMP and document properties are parsed from the file itself.</p></div>
+  <div class="step"><div class="n">2</div><h3>Sensitive detection</h3><p>Author details, timestamps, GPS and device info are flagged.</p></div>
+  <div class="step"><div class="n">3</div><h3>Privacy-risk assessment</h3><p>Every field gets a severity and a plain-language reason.</p></div>
+  <div class="step"><div class="n">4</div><h3>Sanitisation</h3><p>You pick what goes. A clean copy is generated — the original is untouched.</p></div>
+  <div class="step"><div class="n">5</div><h3>Final report</h3><p>Before vs after, removed vs kept, re-scan verification, downloads.</p></div>
+</section>
+
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose a file to inspect">
+  <p class="big">Drop a file here, or click to choose</p>
+  <p>Processed locally in this tab. Nothing is sent to a server, nothing is stored.</p>
+  <span class="btn">Choose file</span>
+  <input type="file" id="fileInput" class="hidden" accept=".jpg,.jpeg,.png,.pdf,.docx,.xlsx,.pptx,.mp3,image/jpeg,image/png,application/pdf,audio/mpeg">
+</div>
+<div class="samples">No file handy? Try a sample with planted metadata:
+  <button class="chip" data-sample="photo">📷 Photo with GPS</button>
+  <button class="chip" data-sample="doc">📄 Word document</button>
+  <button class="chip" data-sample="pdf">🧾 PDF</button>
+</div>
+<p id="status" role="status"></p>
+
+<section class="card hidden" id="results">
+  <h2 id="resTitle">What this file reveals</h2>
+  <p class="sub">Steps 1–3: extraction, sensitive detection and privacy-risk assessment. Tick what step 4 should remove.</p>
+  <div class="summary">
+    <dl class="kv" id="fileKv"></dl>
+    <div class="riskbox">
+      <div class="riskscore" id="riskScore">–</div>
+      <div class="risklevel" id="riskLevel">RISK</div>
+      <div class="riskbar"><i id="riskBar"></i></div>
+      <p id="riskSummary"></p>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:20px">
+    <strong>Fields found</strong><span class="sp"></span>
+    <button class="chip" id="selAll">Select all sensitive</button>
+    <button class="chip" id="selNone">Select none</button>
+  </div>
+  <div id="fieldsWrap"></div>
+  <div class="actions">
+    <button class="btn" id="sanitiseBtn">Remove selected &amp; create clean copy</button>
+    <span class="note" id="selNote"></span>
+  </div>
+</section>
+
+<section class="card hidden" id="report">
+  <h2>Final report</h2>
+  <p class="sub">Step 5: the clean copy was re-scanned to verify the removal — this is proof, not a promise.</p>
+  <div class="beforeafter" id="beforeAfter"></div>
+  <div class="verify" id="verifyBox"></div>
+  <div class="report-grid">
+    <div><h3>Removed</h3><ul id="removedList"></ul></div>
+    <div><h3>Kept</h3><ul id="keptList"></ul></div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="dlClean">⬇ Download clean file</button>
+    <button class="btn ghost" id="dlReport">⬇ Report (.md)</button>
+    <button class="btn ghost" id="dlJson">⬇ Report (.json)</button>
+    <button class="btn ghost" id="againBtn">Check another file</button>
+  </div>
+  <p class="sub" id="reportNotes" style="margin-top:14px"></p>
+</section>
+
+<section class="grid3">
+  <div class="mini"><h3>How extraction works</h3><p>The web tool parses EXIF/TIFF, XMP, PNG text chunks, PDF info dictionaries, Office document properties and ID3 tags directly in JavaScript. The companion Python engine in the repo does the same server-side or from the CLI, and merges <b>ExifTool</b> output automatically when ExifTool is installed.</p></div>
+  <div class="mini"><h3>What sanitisation guarantees</h3><ul><li>Original file is never modified</li><li>Image pixels / document body stay byte-identical</li><li>PDF edits preserve byte length, so cross-references stay valid</li><li>Clean copy is re-scanned before you download it</li></ul></div>
+  <div class="mini"><h3>Honest limits</h3><ul><li>Password-protected or encrypted files can't be read</li><li>Metadata inside compressed PDF object streams isn't parsed</li><li>Visible content (text in the document) is not metadata and stays</li><li>GPS only appears if the camera saved it</li></ul></div>
+</section>
+
+<footer>
+  <span>Built by <b>Nikhil Kumar Jha</b>, Software Engineer · Python · FastAPI · LangGraph · Graph RAG · AWS</span>
+  <span><a href="https://github.com/niikhiljha/metascrub" target="_blank" rel="noopener">GitHub repo</a> · <a href="https://github.com/niikhiljha" target="_blank" rel="noopener">More projects</a></span>
+</footer>
+</div>
+<script>
+"use strict";
+/* ============ MetaScrub engine (browser) ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const latin1=b=>{let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return s};
+const utf8=b=>new TextDecoder("utf-8",{fatal:false}).decode(b);
+const concat=parts=>{let n=parts.reduce((a,p)=>a+p.length,0),o=new Uint8Array(n),k=0;for(const p of parts){o.set(p,k);k+=p.length}return o};
+const fmtSize=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB";
+const CATS=["location","identity","organisation","device","time","software","content","technical"];
+const WHY={location:"Reveals where the file was created — often a home, office or exact spot on a map.",
+identity:"Identifies a person by name, account or contact detail.",
+organisation:"Names the company or team behind the file — useful for targeted phishing.",
+device:"Identifies the exact device; serial numbers can link files to one owner.",
+time:"Shows when the file was created or edited — builds a timeline of activity.",
+software:"Reveals tools and versions used — hints at systems worth attacking.",
+content:"Describes or previews the content, sometimes including deleted or cropped material.",
+technical:"Harmless technical detail needed to display the file correctly."};
+const SEV_W={critical:35,high:20,medium:10,low:4,info:0};
+let _fid=0;
+function field(key,label,value,category,severity,source,removable=true){
+  return{id:"f"+(++_fid),key,label,value:String(value),category,severity,source,removable,explanation:WHY[category]||""};
+}
+function riskOf(fields){
+  let score=0;const counts={};
+  for(const f of fields){score+=SEV_W[f.severity]||0;if(f.severity!=="info")counts[f.category]=(counts[f.category]||0)+1}
+  score=Math.min(100,score);
+  const level=score>=60?"CRITICAL":score>=35?"HIGH":score>=15?"MEDIUM":score>0?"LOW":"CLEAN";
+  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([c,n])=>n+" "+c).join(", ");
+  return{score,level,summary:score===0?"No sensitive metadata found in this file.":"Sensitive fields by category: "+top+"." };
+}
+function scanValuePatterns(fields){
+  const extra=[];
+  for(const f of fields){
+    const v=f.value;
+    const email=v.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
+    if(email&&f.category!=="identity")extra.push(field(f.key+":email","Email address found in "+f.label,email[0],"identity","high",f.source,false));
+    const path=v.match(/(?:[A-Za-z]:\\Users\\[^\\\s]+|\/home\/[^\/\s]+|\/Users\/[^\/\s]+)/);
+    if(path)extra.push(field(f.key+":path","Computer user path in "+f.label,path[0],"identity","high",f.source,false));
+    const phone=v.match(/(?:\+\d{1,3}[\s-]?)?(?:\d[\s-]?){9,}\d/);
+    if(phone&&f.category==="content"&&/\d{10,}/.test(phone[0].replace(/\D/g,"")))extra.push(field(f.key+":phone","Phone-like number in "+f.label,phone[0].trim(),"identity","high",f.source,false));
+  }
+  return extra;
+}
+async function inflateRaw(bytes){
+  if(typeof DecompressionStream==="undefined")return null;
+  try{const ds=new DecompressionStream("deflate-raw");
+    const buf=await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer();
+    return new Uint8Array(buf);}catch(e){return null}
+}
+
+/* ---- TIFF / EXIF ---- */
+const TYPE_SIZE={1:1,2:1,3:2,4:4,5:8,6:1,7:1,8:2,9:4,10:8,11:4,12:8};
+const EXIF_TAGS={
+ 0x010E:["Image description","content","medium"],0x010F:["Camera make","device","high"],
+ 0x0110:["Camera model","device","high"],0x0112:["Orientation","technical","info"],
+ 0x011A:["X resolution","technical","info"],0x011B:["Y resolution","technical","info"],
+ 0x0128:["Resolution unit","technical","info"],0x0131:["Software","software","medium"],
+ 0x0132:["Date/time modified","time","medium"],0x013B:["Artist / author","identity","high"],
+ 0x013C:["Host computer","device","medium"],0x02BC:["XML packet (XMP in EXIF)","content","medium"],
+ 0x8298:["Copyright","identity","medium"],0x829A:["Exposure time","technical","info"],
+ 0x829D:["F-number","technical","info"],0x8827:["ISO speed","technical","info"],
+ 0x9000:["EXIF version","technical","info"],0x9003:["Date/time original","time","high"],
+ 0x9004:["Date/time digitised","time","medium"],0x9101:["Components configuration","technical","info"],
+ 0x927C:["Maker note (proprietary device data)","device","high"],
+ 0x9286:["User comment","content","medium"],0xA000:["FlashPix version","technical","info"],
+ 0xA001:["Colour space","technical","info"],0xA002:["Pixel width","technical","info"],
+ 0xA003:["Pixel height","technical","info"],0xA217:["Sensing method","technical","info"],
+ 0xA405:["Focal length (35mm)","technical","info"],0xA420:["Image unique ID","device","high"],
+ 0xA430:["Camera owner name","identity","critical"],0xA431:["Camera body serial number","device","critical"],
+ 0xA432:["Lens specification","device","low"],0xA433:["Lens make","device","low"],
+ 0xA434:["Lens model","device","medium"],0xA435:["Lens serial number","device","high"],
+ 0x9C9B:["XP title","content","medium"],0x9C9C:["XP comment","content","medium"],
+ 0x9C9D:["XP author","identity","high"],0x9C9E:["XP keywords","content","low"],0x9C9F:["XP subject","content","low"]};
+function parseTIFF(b,base){
+  // returns {ifds:{ifd0:[entries],exif:[],gps:[]}, thumb:bool} entry={tag,type,count,raw:Uint8Array,value}
+  const out={ifd0:[],exif:[],gps:[],thumb:false};
+  if(b.length<base+8)return out;
+  const le=b[base]===0x49&&b[base+1]===0x49, be=b[base]===0x4D&&b[base+1]===0x4D;
+  if(!le&&!be)return out;
+  const u16=o=>le?b[o]|(b[o+1]<<8):(b[o]<<8)|b[o+1];
+  const u32=o=>le?(b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0:((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3])>>>0;
+  if(u16(base+2)!==42)return out;
+  function readIFD(off){
+    const entries=[];if(!off||base+off+2>b.length)return{entries,next:0};
+    const n=u16(base+off);let p=base+off+2;
+    for(let i=0;i<n&&p+12<=b.length;i++,p+=12){
+      const tag=u16(p),type=u16(p+2),count=u32(p+4),size=(TYPE_SIZE[type]||1)*count;
+      const valOff=size<=4?p+8:base+u32(p+8);
+      if(valOff+size>b.length)continue;
+      const raw=b.slice(valOff,valOff+size);
+      entries.push({tag,type,count,raw,value:decodeVal(raw,type,count,le)});
+    }
+    const next=p+4<=b.length?u32(p):0;
+    return{entries,next};
+  }
+  function decodeVal(raw,type,count,le){
+    const dv=new DataView(raw.buffer,raw.byteOffset,raw.byteLength);
+    try{
+      if(type===2)return utf8(raw).replace(/\0+$/,"").trim();
+      if(type===7||type===1||type===6){
+        if(raw.length>=2&&raw[1]===0&&raw[0]>31){let s="";for(let i=0;i+1<raw.length;i+=2)s+=String.fromCharCode(raw[i]|(raw[i+1]<<8));return s.replace(/\0+$/,"").trim()}
+        let body=raw;
+        if(latin1(raw.subarray(0,5))==="ASCII")body=raw.subarray(8);
+        const printable=[...body].every(c=>c===0||(c>=32&&c<127));
+        if(printable&&body.length)return utf8(body).replace(/\0+$/,"").trim();
+        return raw.length<=16?Array.from(raw).join(" "):"["+raw.length+" bytes]";
+      }
+      const nums=[];
+      for(let i=0;i<count;i++){
+        if(type===3)nums.push(dv.getUint16(i*2,le));
+        else if(type===4)nums.push(dv.getUint32(i*4,le));
+        else if(type===8)nums.push(dv.getInt16(i*2,le));
+        else if(type===9)nums.push(dv.getInt32(i*4,le));
+        else if(type===5){const d=dv.getUint32(i*8+4,le);nums.push(d?dv.getUint32(i*8,le)/d:0)}
+        else if(type===10){const d=dv.getInt32(i*8+4,le);nums.push(d?dv.getInt32(i*8,le)/d:0)}
+        else if(type===11)nums.push(dv.getFloat32(i*4,le));
+        else if(type===12)nums.push(dv.getFloat64(i*8,le));
+      }
+      return nums;
+    }catch(e){return ""}
+  }
+  const first=readIFD(u32(base+4));
+  out.ifd0=first.entries;
+  if(first.next)out.thumb=true;
+  for(const e of first.entries){
+    if(e.tag===0x8769)out.exif=readIFD(Array.isArray(e.value)?e.value[0]:0).entries;
+    if(e.tag===0x8825)out.gps=readIFD(Array.isArray(e.value)?e.value[0]:0).entries;
+  }
+  return out;
+}
+function exifFields(tiff,source){
+  const fields=[];const byTag={};
+  const add=(entries,where)=>{
+    for(const e of entries){
+      if([0x8769,0x8825,0xA005].includes(e.tag))continue;
+      const meta=EXIF_TAGS[e.tag];
+      let val=Array.isArray(e.value)?e.value.map(x=>typeof x==="number"?+x.toFixed(4):x).join(", "):e.value;
+      if(val===""||val==null)continue;
+      if(meta)fields.push(field("exif:"+where+":"+e.tag,meta[0],val,meta[1],meta[2],source));
+      else fields.push(field("exif:"+where+":"+e.tag,"EXIF tag 0x"+e.tag.toString(16).toUpperCase(),val,"technical","low",source));
+      byTag[e.tag]=e;
+    }
+  };
+  add(tiff.ifd0,"ifd0");add(tiff.exif,"exif");
+  // GPS combined
+  const g={};for(const e of tiff.gps)g[e.tag]=e;
+  const dms=a=>Array.isArray(a)&&a.length>=3?a[0]+a[1]/60+a[2]/3600:null;
+  let lat=dms(g[2]?.value),lon=dms(g[4]?.value);
+  if(lat!=null&&lon!=null){
+    if(String(g[1]?.value).startsWith("S"))lat=-lat;
+    if(String(g[3]?.value).startsWith("W"))lon=-lon;
+    const f=field("exif:gps:coords","GPS coordinates",lat.toFixed(6)+", "+lon.toFixed(6),"location","critical",source);
+    f.maps="https://www.openstreetmap.org/?mlat="+lat.toFixed(6)+"&mlon="+lon.toFixed(6)+"#map=16/"+lat.toFixed(6)+"/"+lon.toFixed(6);
+    fields.push(f);
+  }
+  if(g[6])fields.push(field("exif:gps:alt","GPS altitude",(Array.isArray(g[6].value)?g[6].value[0].toFixed(1):g[6].value)+" m","location","medium",source));
+  if(g[7]||g[29])fields.push(field("exif:gps:time","GPS timestamp",[g[29]?.value,Array.isArray(g[7]?.value)?g[7].value.join(":"):""].filter(Boolean).join(" "),"time","high",source));
+  if(g[17])fields.push(field("exif:gps:dir","GPS image direction",(Array.isArray(g[17].value)?g[17].value[0].toFixed(1):g[17].value)+"°","location","low",source));
+  if(tiff.thumb)fields.push(field("exif:thumbnail","Embedded thumbnail image","Present — can show an uncropped earlier version","content","medium",source));
+  return fields;
+}
+function rebuildTIFF(tiff,removeKeys){
+  // keep entries whose field key not removed; GPS kept only if coords not removed
+  const keep=(entries,where)=>entries.filter(e=>{
+    if([0x8769,0x8825,0xA005].includes(e.tag))return false;
+    return !removeKeys.has("exif:"+where+":"+e.tag);
+  });
+  const ifd0=keep(tiff.ifd0,"ifd0"),exif=keep(tiff.exif,"exif");
+  const gps=removeKeys.has("exif:gps:coords")?[]:tiff.gps.filter(e=>{
+    if(e.tag===6)return !removeKeys.has("exif:gps:alt");
+    if(e.tag===7||e.tag===29)return !removeKeys.has("exif:gps:time");
+    if(e.tag===17)return !removeKeys.has("exif:gps:dir");
+    return true;});
+  if(!ifd0.length&&!exif.length&&!gps.length)return null;
+  // Note: raw values copied as-is; source endianness preserved by writing same byte order as parsed values require.
+  // We normalise: entries store raw in source order, so caller passes tiff.le.
+  const le=tiff.le!==false;
+  const chunks=[];let offset=8;
+  const header=new Uint8Array(8);
+  header.set(le?[0x49,0x49,42,0]:[0x4D,0x4D,0,42]);
+  const writeU32=(arr,o,v)=>{if(le){arr[o]=v&255;arr[o+1]=(v>>8)&255;arr[o+2]=(v>>16)&255;arr[o+3]=(v>>24)&255}else{arr[o]=(v>>24)&255;arr[o+1]=(v>>16)&255;arr[o+2]=(v>>8)&255;arr[o+3]=v&255}};
+  const writeU16=(arr,o,v)=>{if(le){arr[o]=v&255;arr[o+1]=(v>>8)&255}else{arr[o]=(v>>8)&255;arr[o+1]=v&255}};
+  writeU32(header,4,8);chunks.push(header);
+  function layout(entries,extraPointers){
+    const all=[...entries,...extraPointers].sort((a,b)=>a.tag-b.tag);
+    const ifdSize=2+all.length*12+4;
+    let dataOff=offset+ifdSize;
+    const ifd=new Uint8Array(ifdSize);writeU16(ifd,0,all.length);
+    const dataParts=[];
+    all.forEach((e,i)=>{
+      const p=2+i*12;writeU16(ifd,p,e.tag);writeU16(ifd,p+2,e.type);writeU32(ifd,p+4,e.count);
+      if(e.pointerTo!==undefined){writeU32(ifd,p+8,e.pointerTo)}
+      else if(e.raw.length<=4){ifd.set(e.raw,p+8)}
+      else{writeU32(ifd,p+8,dataOff);dataParts.push(e.raw);dataOff+=e.raw.length;if(dataOff%2){dataParts.push(new Uint8Array([0]));dataOff++}}
+    });
+    writeU32(ifd,2+all.length*12,0);
+    const total=ifdSize+dataParts.reduce((a,x)=>a+x.length,0);
+    return{bytes:concat([ifd,...dataParts]),total};
+  }
+  // two-pass: sizes first (pointer entries are 4-byte LONGs, size-stable)
+  const ptrExif=exif.length?[{tag:0x8769,type:4,count:1,raw:new Uint8Array(4),pointerTo:0}]:[];
+  const ptrGps=gps.length?[{tag:0x8825,type:4,count:1,raw:new Uint8Array(4),pointerTo:0}]:[];
+  const size0=layout(ifd0,[...ptrExif,...ptrGps]).total;
+  const exifOff=8+size0;
+  const sizeE=exif.length?layout(exif,[]).total:0;
+  const gpsOff=exifOff+sizeE;
+  if(ptrExif.length)ptrExif[0].pointerTo=exifOff;
+  if(ptrGps.length)ptrGps[0].pointerTo=gpsOff;
+  offset=8;chunks.push(layout(ifd0,[...ptrExif,...ptrGps]).bytes);
+  if(exif.length){offset=exifOff;chunks.push(layout(exif,[]).bytes)}
+  if(gps.length){offset=gpsOff;chunks.push(layout(gps,[]).bytes)}
+  return concat(chunks);
+}
+/* ---- XMP ---- */
+function xmpFields(xml,source){
+  const fields=[];const seen=new Set();
+  const add=(key,label,val,cat,sev)=>{val=(val||"").trim();if(!val||seen.has(key+val))return;seen.add(key+val);fields.push(field(key,label,val,cat,sev,source))};
+  const grab=(re)=>{const m=xml.match(re);return m?m[1].replace(/<[^>]+>/g,"").trim():""};
+  add("xmp:creator","XMP creator",grab(/<dc:creator>[\s\S]*?<rdf:li[^>]*>([^<]+)<\/rdf:li>/),"identity","high");
+  add("xmp:credit","XMP credit line",grab(/photoshop:Credit="([^"]+)"/)||grab(/<photoshop:Credit>([^<]+)</),"identity","high");
+  add("xmp:headline","XMP headline",grab(/photoshop:Headline="([^"]+)"/),"content","medium");
+  add("xmp:tool","XMP creator tool",grab(/xmp:CreatorTool="([^"]+)"/)||grab(/<xmp:CreatorTool>([^<]+)</),"software","medium");
+  add("xmp:created","XMP create date",grab(/xmp:CreateDate="([^"]+)"/)||grab(/<xmp:CreateDate>([^<]+)</),"time","medium");
+  add("xmp:modified","XMP modify date",grab(/xmp:ModifyDate="([^"]+)"/)||grab(/<xmp:ModifyDate>([^<]+)</),"time","medium");
+  add("xmp:docid","XMP document ID",grab(/xmpMM:DocumentID="([^"]+)"/),"device","medium");
+  add("xmp:instanceid","XMP instance ID",grab(/xmpMM:InstanceID="([^"]+)"/),"device","low");
+  add("xmp:rights","XMP rights",grab(/<dc:rights>[\s\S]*?<rdf:li[^>]*>([^<]+)<\/rdf:li>/),"identity","medium");
+  add("xmp:desc","XMP description",grab(/<dc:description>[\s\S]*?<rdf:li[^>]*>([^<]+)<\/rdf:li>/),"content","medium");
+  const lat=grab(/exif:GPSLatitude="([^"]+)"/),lon=grab(/exif:GPSLongitude="([^"]+)"/);
+  if(lat&&lon)add("xmp:gps","GPS coordinates (XMP)",lat+", "+lon,"location","critical");
+  if(!fields.length&&xml.includes("xmpmeta"))add("xmp:packet","XMP metadata packet","Present ("+xml.length+" chars)","content","low");
+  return fields;
+}
+/* ---- JPEG ---- */
+function jpegSegments(b){
+  const segs=[];let i=2;
+  while(i+4<=b.length&&b[i]===0xFF){
+    const marker=b[i+1];
+    if(marker===0xDA||marker===0xD9){segs.push({marker,start:i,end:b.length});break}
+    const len=(b[i+2]<<8)|b[i+3];
+    segs.push({marker,start:i,end:i+2+len,data:b.subarray(i+4,i+2+len)});
+    i+=2+len;
+  }
+  return segs;
+}
+function parseJPEG(b){
+  const fields=[];let tiff=null;
+  for(const s of jpegSegments(b)){
+    if(s.marker===0xE1&&s.data&&latin1(s.data.subarray(0,6))==="Exif\0\0"){
+      tiff=parseTIFF(s.data,6);tiff.le=s.data[6]===0x49;
+      fields.push(...exifFields(tiff,"EXIF"));
+    }else if(s.marker===0xE1&&s.data&&latin1(s.data.subarray(0,29)).includes("xmp/1.0")){
+      fields.push(...xmpFields(utf8(s.data),"XMP"));
+    }else if(s.marker===0xED){
+      fields.push(field("jpeg:irb","Photoshop IRB block","Present — may contain captions, credits and history","content","medium","JPEG APP13"));
+    }else if(s.marker===0xFE&&s.data){
+      fields.push(field("jpeg:comment","JPEG comment",utf8(s.data).trim(),"content","medium","JPEG COM"));
+    }else if((s.marker===0xC0||s.marker===0xC2)&&s.data){
+      const h=(s.data[1]<<8)|s.data[2],w=(s.data[3]<<8)|s.data[4];
+      fields.push(field("jpeg:dim","Image dimensions",w+" × "+h+" px","technical","info","JPEG SOF",false));
+    }
+  }
+  return{fields,tiff};
+}
+function sanitiseJPEG(b,removeKeys,notes){
+  const {tiff}=parseJPEG(b);
+  const parts=[b.subarray(0,2)];
+  for(const s of jpegSegments(b)){
+    const segBytes=b.subarray(s.start,s.end);
+    if(s.marker===0xE1&&s.data&&latin1(s.data.subarray(0,6))==="Exif\0\0"){
+      const rebuilt=tiff?rebuildTIFF(tiff,removeKeys):null;
+      if(rebuilt){
+        const payload=concat([new TextEncoder().encode("Exif\0\0"),rebuilt]);
+        const len=payload.length+2;
+        parts.push(new Uint8Array([0xFF,0xE1,(len>>8)&255,len&255]),payload);
+        notes.push("EXIF block rebuilt with only the kept tags; embedded thumbnail dropped.");
+      }else notes.push("EXIF block removed entirely.");
+    }else if(s.marker===0xE1&&s.data&&latin1(s.data.subarray(0,29)).includes("xmp/1.0")){
+      const xmpKeys=[...removeKeys].filter(k=>k.startsWith("xmp:"));
+      if(xmpKeys.length)notes.push("XMP packet removed (it is stripped as a whole, not field-by-field).");
+      else parts.push(segBytes);
+    }else if(s.marker===0xED&&removeKeys.has("jpeg:irb")){
+      notes.push("Photoshop IRB block removed.");
+    }else if(s.marker===0xFE&&removeKeys.has("jpeg:comment")){
+      notes.push("JPEG comment removed.");
+    }else parts.push(segBytes);
+  }
+  return concat(parts);
+}
+/* ---- PNG ---- */
+const PNG_KEYWORD_CAT={author:["identity","high"],creator:["identity","high"],"creation time":["time","medium"],
+ software:["software","medium"],copyright:["identity","medium"],title:["content","medium"],
+ description:["content","medium"],comment:["content","medium"],source:["device","medium"],
+ location:["location","high"],gps:["location","critical"],warning:["content","low"],disclaimer:["content","low"]};
+async function parsePNG(b){
+  const fields=[];let i=8;
+  while(i+12<=b.length){
+    const len=new DataView(b.buffer,b.byteOffset+i,4).getUint32(0);
+    const type=latin1(b.subarray(i+4,i+8));
+    const data=b.subarray(i+8,i+8+len);
+    if(type==="IHDR"){const dv=new DataView(data.buffer,data.byteOffset);fields.push(field("png:dim","Image dimensions",dv.getUint32(0)+" × "+dv.getUint32(4)+" px","technical","info","PNG IHDR",false))}
+    else if(type==="tEXt"||type==="iTXt"||type==="zTXt"){
+      const z=data.indexOf(0);const kw=latin1(data.subarray(0,z));
+      let val="";
+      if(type==="tEXt")val=latin1(data.subarray(z+1));
+      else if(type==="zTXt"){const raw=await inflateRaw(data.subarray(z+2));val=raw?latin1(raw):"[compressed text]"}
+      else{let p=z+1;const comp=data[p];p+=2;const l1=data.indexOf(0,p);p=l1+1;const l2=data.indexOf(0,p);const txt=data.subarray(l2+1);val=comp?utf8(await inflateRaw(txt)||new Uint8Array()):utf8(txt)}
+      if(kw.toLowerCase().includes("xml:com.adobe.xmp"))fields.push(...xmpFields(val,"PNG XMP"));
+      else{const c=PNG_KEYWORD_CAT[kw.toLowerCase()]||["content","medium"];
+        fields.push(field("png:text:"+kw,"PNG "+kw,val.trim(),c[0],c[1],"PNG "+type));}
+    }
+    else if(type==="eXIf"){const tiff=parseTIFF(data,0);tiff.le=data[0]===0x49;fields.push(...exifFields(tiff,"PNG eXIf"))}
+    else if(type==="tIME"&&data.length>=7){const dv=new DataView(data.buffer,data.byteOffset);
+      fields.push(field("png:time","PNG last-modified time",dv.getUint16(0)+"-"+String(data[2]).padStart(2,"0")+"-"+String(data[3]).padStart(2,"0")+" "+String(data[4]).padStart(2,"0")+":"+String(data[5]).padStart(2,"0")+":"+String(data[6]).padStart(2,"0")+" UTC","time","medium","PNG tIME"))}
+    i+=12+len;if(type==="IEND")break;
+  }
+  return{fields};
+}
+function sanitisePNG(b,removeKeys,notes){
+  const parts=[b.subarray(0,8)];let i=8;
+  while(i+12<=b.length){
+    const len=new DataView(b.buffer,b.byteOffset+i,4).getUint32(0);
+    const type=latin1(b.subarray(i+4,i+8));
+    const chunk=b.subarray(i,i+12+len);
+    const data=b.subarray(i+8,i+8+len);
+    let drop=false;
+    if(type==="tEXt"||type==="iTXt"||type==="zTXt"){
+      const kw=latin1(data.subarray(0,data.indexOf(0)));
+      if(kw.toLowerCase().includes("xml:com.adobe.xmp"))drop=[...removeKeys].some(k=>k.startsWith("xmp:"));
+      else drop=removeKeys.has("png:text:"+kw);
+    }else if(type==="eXIf"){
+      const tiff=parseTIFF(data,0);tiff.le=data[0]===0x49;
+      const rebuilt=rebuildTIFF(tiff,removeKeys);
+      if(!rebuilt){drop=true;notes.push("PNG eXIf chunk removed.")}
+      else if([...removeKeys].some(k=>k.startsWith("exif:"))){
+        // rewrite chunk with rebuilt TIFF + fresh CRC
+        const typeBytes=new TextEncoder().encode("eXIf");
+        const crcInput=concat([typeBytes,rebuilt]);
+        const out=new Uint8Array(12+rebuilt.length);
+        new DataView(out.buffer).setUint32(0,rebuilt.length);
+        out.set(typeBytes,4);out.set(rebuilt,8);
+        new DataView(out.buffer).setUint32(8+rebuilt.length,crc32(crcInput));
+        parts.push(out);notes.push("PNG eXIf chunk rebuilt with kept tags only.");
+        i+=12+len;continue;
+      }
+    }else if(type==="tIME")drop=removeKeys.has("png:time");
+    if(drop)notes.push("PNG "+type+" chunk removed.");else parts.push(chunk);
+    i+=12+len;if(type==="IEND")break;
+  }
+  return concat(parts);
+}
+const CRC_TABLE=(()=>{const t=new Int32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c}return t})();
+function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+
+/* ---- PDF ---- */
+const PDF_KEYS={Title:["content","medium"],Author:["identity","high"],Creator:["software","medium"],
+ Producer:["software","medium"],Subject:["content","medium"],Keywords:["content","low"],
+ CreationDate:["time","medium"],ModDate:["time","medium"],Trapped:["technical","low"]};
+function pdfStringVal(raw){
+  if(raw.startsWith("(")){
+    let s=raw.slice(1,-1).replace(/\\([()\\])/g,"$1").replace(/\\n/g,"\n").replace(/\\r/g,"\r");
+    if(s.charCodeAt(0)===0xFE&&s.charCodeAt(1)===0xFF){let o="";for(let i=2;i+1<s.length;i+=2)o+=String.fromCharCode((s.charCodeAt(i)<<8)|s.charCodeAt(i+1));return o}
+    return s;
+  }
+  if(raw.startsWith("<")){
+    const hex=raw.slice(1,-1).replace(/\s/g,"");const bytes=[];
+    for(let i=0;i+1<hex.length;i+=2)bytes.push(parseInt(hex.substr(i,2),16));
+    if(bytes[0]===0xFE&&bytes[1]===0xFF){let o="";for(let i=2;i+1<bytes.length;i+=2)o+=String.fromCharCode((bytes[i]<<8)|bytes[i+1]);return o}
+    return latin1(new Uint8Array(bytes));
+  }
+  return raw;
+}
+function parsePDF(b){
+  const text=latin1(b);const fields=[];
+  for(const[key,[cat,sev]]of Object.entries(PDF_KEYS)){
+    const re=new RegExp("/"+key+"\\s*(\\((?:\\\\.|[^\\\\()])*\\)|<[0-9A-Fa-f\\s]*>)","g");
+    let m;const seen=new Set();
+    while((m=re.exec(text))){
+      const val=pdfStringVal(m[1]).trim();
+      if(val&&!seen.has(val)){seen.add(val);fields.push(field("pdf:"+key,"PDF "+key,val,cat,sev,"PDF info dictionary"))}
+    }
+  }
+  const xm=text.match(/<x:xmpmeta[\s\S]*?<\/x:xmpmeta>/);
+  if(xm)fields.push(...xmpFields(xm[0],"PDF XMP"));
+  const pages=(text.match(/\/Type\s*\/Page[^s]/g)||[]).length;
+  if(pages)fields.push(field("pdf:pages","Page count",pages,"technical","info","PDF structure",false));
+  if(/\/Encrypt\b/.test(text))fields.push(field("pdf:encrypted","Encryption","Document is encrypted — some metadata may be hidden","technical","low","PDF structure",false));
+  return{fields};
+}
+function sanitisePDF(b,removeKeys,notes){
+  const out=new Uint8Array(b);let text=latin1(b);
+  for(const key of Object.keys(PDF_KEYS)){
+    if(!removeKeys.has("pdf:"+key))continue;
+    const re=new RegExp("(/"+key+"\\s*)(\\((?:\\\\.|[^\\\\()])*\\)|<[0-9A-Fa-f\\s]*>)","g");
+    let m;
+    while((m=re.exec(text))){
+      const valStart=m.index+m[1].length,valLen=m[2].length;
+      // blank in place, same byte length -> xref offsets stay valid
+      const blank=m[2].startsWith("(")?"()"+" ".repeat(Math.max(0,valLen-2)):"<>"+" ".repeat(Math.max(0,valLen-2));
+      for(let i=0;i<valLen;i++)out[valStart+i]=blank.charCodeAt(i)||32;
+    }
+    notes.push("PDF /"+key+" blanked in place (byte length preserved).");
+  }
+  if([...removeKeys].some(k=>k.startsWith("xmp:"))){
+    const m=text.match(/<x:xmpmeta[\s\S]*?<\/x:xmpmeta>/);
+    if(m){for(let i=0;i<m[0].length;i++)out[m.index+i]=32;notes.push("PDF XMP packet blanked in place (byte length preserved).")}
+  }
+  return out;
+}
+/* ---- ZIP (OOXML) ---- */
+async function unzip(b){
+  const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
+  let eocd=-1;
+  for(let i=b.length-22;i>=Math.max(0,b.length-66000);i--){if(dv.getUint32(i,true)===0x06054B50){eocd=i;break}}
+  if(eocd<0)throw new Error("Not a valid ZIP/Office file");
+  const count=dv.getUint16(eocd+10,true);let p=dv.getUint32(eocd+16,true);
+  const entries=[];
+  for(let n=0;n<count;n++){
+    const method=dv.getUint16(p+10,true),compSize=dv.getUint32(p+20,true);
+    const nameLen=dv.getUint16(p+28,true),extraLen=dv.getUint16(p+30,true),commentLen=dv.getUint16(p+32,true);
+    const localOff=dv.getUint32(p+42,true);
+    const name=utf8(b.subarray(p+46,p+46+nameLen));
+    const lNameLen=dv.getUint16(localOff+26,true),lExtraLen=dv.getUint16(localOff+28,true);
+    const dataStart=localOff+30+lNameLen+lExtraLen;
+    const comp=b.subarray(dataStart,dataStart+compSize);
+    let data;
+    if(method===0)data=new Uint8Array(comp);
+    else if(method===8){data=await inflateRaw(comp);if(!data)throw new Error("Browser cannot inflate this file")}
+    else throw new Error("Unsupported ZIP compression method "+method);
+    entries.push({name,data});
+    p+=46+nameLen+extraLen+commentLen;
+  }
+  return entries;
+}
+function zipStore(entries){
+  const parts=[],central=[];let offset=0;
+  const enc=new TextEncoder();
+  for(const e of entries){
+    const name=enc.encode(e.name),crc=crc32(e.data);
+    const local=new Uint8Array(30);
+    const dv=new DataView(local.buffer);
+    dv.setUint32(0,0x04034B50,true);dv.setUint16(4,20,true);dv.setUint16(8,0,true);
+    dv.setUint16(10,0,true);dv.setUint16(12,0x21,true); // 1980-01-01: no timestamp leak
+    dv.setUint32(14,crc,true);dv.setUint32(18,e.data.length,true);dv.setUint32(22,e.data.length,true);
+    dv.setUint16(26,name.length,true);
+    parts.push(local,name,e.data);
+    const cen=new Uint8Array(46);const cv=new DataView(cen.buffer);
+    cv.setUint32(0,0x02014B50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);
+    cv.setUint16(12,0x21,true);cv.setUint32(16,crc,true);
+    cv.setUint32(20,e.data.length,true);cv.setUint32(24,e.data.length,true);
+    cv.setUint16(28,name.length,true);cv.setUint32(42,offset,true);
+    central.push(cen,name);
+    offset+=30+name.length+e.data.length;
+  }
+  const cenSize=central.reduce((a,x)=>a+x.length,0);
+  const end=new Uint8Array(22);const ev=new DataView(end.buffer);
+  ev.setUint32(0,0x06054B50,true);ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);
+  ev.setUint32(12,cenSize,true);ev.setUint32(16,offset,true);
+  return concat([...parts,...central,end]);
+}
+const OOXML_PROPS={
+ "dc:creator":["Author","identity","high"],"cp:lastModifiedBy":["Last modified by","identity","high"],
+ "dc:title":["Title","content","medium"],"dc:subject":["Subject","content","medium"],
+ "cp:keywords":["Keywords","content","low"],"dc:description":["Description","content","medium"],
+ "cp:category":["Category","content","low"],"dcterms:created":["Created","time","medium"],
+ "dcterms:modified":["Modified","time","medium"],"cp:revision":["Revision number","technical","low"],
+ "cp:version":["Version","technical","low"],"Company":["Company","organisation","high"],
+ "Manager":["Manager","identity","high"],"Template":["Template path","organisation","medium"],
+ "Application":["Application","software","medium"],"AppVersion":["App version","software","low"],
+ "TotalTime":["Total editing time (minutes)","time","low"],"Pages":["Pages","technical","info"],
+ "Words":["Words","technical","info"],"Slides":["Slides","technical","info"]};
+function xmlTagVal(xml,tag){
+  const re=new RegExp("<"+tag.replace(":","\\:")+"(?:\\s[^>]*)?>([^<]*)</"+tag.replace(":","\\:")+">");
+  const m=xml.match(re);return m?m[1].trim():"";
+}
+async function parseOOXML(b){
+  const entries=await unzip(b);const fields=[];
+  for(const e of entries){
+    if(e.name==="docProps/core.xml"||e.name==="docProps/app.xml"){
+      const xml=utf8(e.data);
+      for(const[tag,[label,cat,sev]]of Object.entries(OOXML_PROPS)){
+        const val=xmlTagVal(xml,tag);
+        if(val)fields.push(field("ooxml:"+e.name+":"+tag,label,val,cat,sev,e.name,sev!=="info"));
+      }
+    }else if(e.name==="docProps/custom.xml"){
+      const xml=utf8(e.data);
+      const re=/<property[^>]*name="([^"]+)"[^>]*>[\s\S]*?<vt:[^>]+>([^<]*)<\/vt:[^>]+>/g;let m;
+      while((m=re.exec(xml)))fields.push(field("ooxml:custom:"+m[1],"Custom property: "+m[1],m[2].trim(),"organisation","medium","docProps/custom.xml"));
+    }else if(e.name.startsWith("docProps/thumbnail")){
+      fields.push(field("ooxml:thumbnail","Document thumbnail preview","Present — shows first page","content","medium",e.name));
+    }
+  }
+  return{fields,entries};
+}
+async function sanitiseOOXML(b,removeKeys,notes){
+  const entries=await unzip(b);
+  const out=entries.map(e=>{
+    if(e.name.startsWith("docProps/thumbnail")&&removeKeys.has("ooxml:thumbnail")){
+      notes.push("Document thumbnail replaced with an empty file.");
+      return{name:e.name,data:new Uint8Array(0)};
+    }
+    if(e.name==="docProps/core.xml"||e.name==="docProps/app.xml"||e.name==="docProps/custom.xml"){
+      let xml=utf8(e.data);let changed=false;
+      for(const key of removeKeys){
+        if(key.startsWith("ooxml:"+e.name+":")){
+          const tag=key.slice(("ooxml:"+e.name+":").length);
+          const re=new RegExp("(<"+tag.replace(":","\\:")+"(?:\\s[^>]*)?>)[^<]*(</"+tag.replace(":","\\:")+">)");
+          if(re.test(xml)){xml=xml.replace(re,"$1$2");changed=true}
+        }
+        if(e.name==="docProps/custom.xml"&&key.startsWith("ooxml:custom:")){
+          const name=key.slice("ooxml:custom:".length);
+          const re=new RegExp('(<property[^>]*name="'+name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+'"[^>]*>[\\s\\S]*?<vt:[^>]+>)[^<]*(</vt:[^>]+>)');
+          if(re.test(xml)){xml=xml.replace(re,"$1$2");changed=true}
+        }
+      }
+      if(changed){notes.push("Selected values blanked in "+e.name+".");return{name:e.name,data:new TextEncoder().encode(xml)}}
+    }
+    return e;
+  });
+  notes.push("Office package rebuilt; ZIP timestamps reset to 1980 so the copy leaks no edit time. Document body untouched.");
+  return zipStore(out);
+}
+/* ---- MP3 / ID3 ---- */
+const ID3_TAGS={TIT2:["Title","content","medium"],TPE1:["Artist","identity","medium"],TPE2:["Album artist","identity","medium"],
+ TALB:["Album","content","low"],TCOM:["Composer","identity","medium"],TCOP:["Copyright","identity","medium"],
+ TENC:["Encoded by","identity","high"],TYER:["Year","time","low"],TDRC:["Recording date","time","medium"],
+ TCON:["Genre","content","low"],COMM:["Comment","content","medium"],USLT:["Lyrics","content","medium"],
+ APIC:["Cover art","content","medium"],PRIV:["Private frame","identity","critical"],TXXX:["Custom text","content","medium"],
+ TSSE:["Encoder software","software","medium"],TPUB:["Publisher","organisation","medium"]};
+function id3Frames(b){
+  if(latin1(b.subarray(0,3))!=="ID3")return null;
+  const ver=b[3],size=((b[6]&127)<<21)|((b[7]&127)<<14)|((b[8]&127)<<7)|(b[9]&127);
+  const frames=[];let p=10;const end=Math.min(b.length,10+size);
+  while(p+10<=end){
+    const id=latin1(b.subarray(p,p+4));
+    if(!/^[A-Z0-9]{4}$/.test(id))break;
+    let fsize;
+    if(ver===4)fsize=((b[p+4]&127)<<21)|((b[p+5]&127)<<14)|((b[p+6]&127)<<7)|(b[p+7]&127);
+    else fsize=(b[p+4]<<24)|(b[p+5]<<16)|(b[p+6]<<8)|b[p+7];
+    if(fsize<0||p+10+fsize>b.length)break;
+    frames.push({id,raw:b.subarray(p,p+10+fsize),data:b.subarray(p+10,p+10+fsize)});
+    p+=10+fsize;
+  }
+  return{ver,size,frames,audioStart:10+size};
+}
+function id3Text(data){
+  if(!data.length)return "";
+  const enc=data[0];
+  if(enc===3)return utf8(data.subarray(1)).replace(/\0+$/,"");
+  if(enc===1||enc===2){let s="";const le=data[1]===0xFF;for(let i=enc===1?3:1;i+1<data.length;i+=2)s+=String.fromCharCode(le?data[i]|(data[i+1]<<8):(data[i]<<8)|data[i+1]);return s.replace(/\0+$/,"")}
+  return latin1(data.subarray(1)).replace(/\0+$/,"");
+}
+function parseMP3(b){
+  const fields=[];const id3=id3Frames(b);
+  if(id3)for(const fr of id3.frames){
+    const meta=ID3_TAGS[fr.id]||["ID3 frame "+fr.id,"content","low"];
+    let val=fr.id==="APIC"?"Embedded picture ("+fr.data.length+" bytes)":fr.id==="PRIV"?"Private data ("+fr.data.length+" bytes)":id3Text(fr.data).slice(0,200);
+    if(fr.id==="COMM"||fr.id==="USLT")val=id3Text(fr.data.subarray(3)).slice(0,200);
+    if(val)fields.push(field("id3:"+fr.id,meta[0],val,meta[1],meta[2],"ID3v2."+id3.ver));
+  }
+  if(b.length>=128&&latin1(b.subarray(b.length-128,b.length-125))==="TAG"){
+    const t=b.subarray(b.length-128);
+    const get=(a,c)=>latin1(t.subarray(a,a+c)).replace(/\0+$/,"").trim();
+    if(get(3,30))fields.push(field("id3v1:title","ID3v1 title",get(3,30),"content","medium","ID3v1"));
+    if(get(33,30))fields.push(field("id3v1:artist","ID3v1 artist",get(33,30),"identity","medium","ID3v1"));
+    if(get(93,4))fields.push(field("id3v1:year","ID3v1 year",get(93,4),"time","low","ID3v1"));
+  }
+  return{fields};
+}
+function sanitiseMP3(b,removeKeys,notes){
+  const id3=id3Frames(b);
+  let audio=id3?b.subarray(id3.audioStart):b;
+  let parts=[];
+  if(id3){
+    const kept=id3.frames.filter(fr=>!removeKeys.has("id3:"+fr.id));
+    if(kept.length){
+      const body=concat(kept.map(fr=>fr.raw));
+      const head=new Uint8Array(10);head.set([0x49,0x44,0x33,id3.ver,0,0,
+        (body.length>>21)&127,(body.length>>14)&127,(body.length>>7)&127,body.length&127]);
+      parts=[head,body];
+      notes.push("ID3v2 tag rebuilt with kept frames only; audio data untouched.");
+    }else notes.push("ID3v2 tag removed entirely.");
+  }
+  if(audio.length>=128&&latin1(audio.subarray(audio.length-128,audio.length-125))==="TAG"&&
+     [...removeKeys].some(k=>k.startsWith("id3v1:"))){
+    audio=audio.subarray(0,audio.length-128);notes.push("ID3v1 tag removed.");
+  }
+  return concat([...parts,audio]);
+}
+
+/* ---- dispatch ---- */
+function detectFormat(b,name){
+  if(b[0]===0xFF&&b[1]===0xD8)return"jpeg";
+  if(b[0]===0x89&&latin1(b.subarray(1,4))==="PNG")return"png";
+  if(latin1(b.subarray(0,4))==="%PDF")return"pdf";
+  if(latin1(b.subarray(0,3))==="ID3"||(b[0]===0xFF&&(b[1]&0xE0)===0xE0))return"mp3";
+  if(b[0]===0x50&&b[1]===0x4B){
+    const ext=(name.split(".").pop()||"").toLowerCase();
+    if(["docx","xlsx","pptx"].includes(ext))return ext;
+    return"zip";
+  }
+  return"unknown";
+}
+async function extractAll(b,name,lastModified){
+  _fid=0;
+  const format=detectFormat(b,name);
+  let fields=[];
+  if(format==="jpeg")fields=parseJPEG(b).fields;
+  else if(format==="png")fields=(await parsePNG(b)).fields;
+  else if(format==="pdf")fields=parsePDF(b).fields;
+  else if(["docx","xlsx","pptx"].includes(format))fields=(await parseOOXML(b)).fields;
+  else if(format==="mp3")fields=parseMP3(b).fields;
+  fields.push(...scanValuePatterns(fields));
+  const base=[
+    field("file:name","File name",name,"identity","low","File system"),
+    field("file:size","File size",fmtSize(b.length),"technical","info","File system",false),
+    field("file:format","Detected format",format.toUpperCase(),"technical","info","Magic bytes",false)];
+  if(lastModified)base.push(field("file:mtime","File last-modified (this device)",new Date(lastModified).toLocaleString(),"time","low","File system",false));
+  fields=[...base,...fields];
+  let sha="";
+  try{const h=await crypto.subtle.digest("SHA-256",b);sha=[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){}
+  return{format,fields,risk:riskOf(fields),sha256:sha,size:b.length};
+}
+async function sanitiseAll(b,name,format,removeKeys){
+  const notes=[];let out;
+  if(format==="jpeg")out=sanitiseJPEG(b,removeKeys,notes);
+  else if(format==="png")out=sanitisePNG(b,removeKeys,notes);
+  else if(format==="pdf")out=sanitisePDF(b,removeKeys,notes);
+  else if(["docx","xlsx","pptx"].includes(format))out=await sanitiseOOXML(b,removeKeys,notes);
+  else if(format==="mp3")out=sanitiseMP3(b,removeKeys,notes);
+  else{out=new Uint8Array(b);notes.push("No embedded-metadata parser for this format — copy is byte-identical. Rename it before sharing if the name itself is sensitive.")}
+  return{bytes:out,notes};
+}
+/* ---- samples (planted metadata, generated locally) ---- */
+function buildSampleTIFF(){
+  // little-endian TIFF: IFD0 + Exif + GPS, built with the same layout rules the parser reads
+  const enc=new TextEncoder();
+  const ascii=s=>concat([enc.encode(s),new Uint8Array([0])]);
+  const rationals=vals=>{const o=new Uint8Array(vals.length*8);const dv=new DataView(o.buffer);
+    vals.forEach(([n,d],i)=>{dv.setUint32(i*8,n,true);dv.setUint32(i*8+4,d,true)});return o};
+  const entries={
+    ifd0:[{tag:0x010F,type:2,count:6,raw:ascii("Canon")},{tag:0x0110,type:2,count:14,raw:ascii("Canon EOS R5")},
+      {tag:0x0131,type:2,count:16,raw:ascii("Adobe Lightroom")},{tag:0x0132,type:2,count:20,raw:ascii("2026:12:20 18:42:10")},
+      {tag:0x013B,type:2,count:17,raw:ascii("Nikhil Kumar Jha")},{tag:0x8298,type:2,count:16,raw:ascii("© Nikhil Jha")}],
+    exif:[{tag:0x9003,type:2,count:20,raw:ascii("2026:12:20 18:40:02")},
+      {tag:0xA430,type:2,count:17,raw:ascii("Nikhil Kumar Jha")},
+      {tag:0xA431,type:2,count:13,raw:ascii("SN-8842-9917")},
+      {tag:0x9286,type:7,count:32,raw:concat([ascii("ASCII").subarray(0,5),new Uint8Array([0,0,0]),ascii("Shot at home, Rohini")])}],
+    gps:[{tag:1,type:2,count:2,raw:ascii("N")},{tag:2,type:5,count:3,raw:rationals([[28,1],[36,1],[5022,100]])},
+      {tag:3,type:2,count:2,raw:ascii("E")},{tag:4,type:5,count:3,raw:rationals([[77,1],[12,1],[3240,100]])},
+      {tag:6,type:5,count:1,raw:rationals([[216,1]])}]};
+  for(const k in entries)for(const e of entries[k])e.count=e.type===5?e.raw.length/8:e.raw.length;
+  return rebuildTIFF({...entries,thumb:false,le:true},new Set());
+}
+function samplePhoto(){
+  // 1x1 white JPEG, with EXIF + comment segments inserted after SOI
+  const b64="/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AvwH/2Q==";
+  const jpg=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  const tiff=buildSampleTIFF();
+  const payload=concat([new TextEncoder().encode("Exif\0\0"),tiff]);
+  const app1=new Uint8Array(4);app1.set([0xFF,0xE1,((payload.length+2)>>8)&255,(payload.length+2)&255]);
+  const comment=new TextEncoder().encode("Family trip — call me at +91 98765 43210");
+  const com=new Uint8Array(4);com.set([0xFF,0xFE,((comment.length+2)>>8)&255,(comment.length+2)&255]);
+  return{name:"IMG_20261220_home.jpg",bytes:concat([jpg.subarray(0,2),app1,payload,com,comment,jpg.subarray(2)])};
+}
+function sampleDoc(){
+  const enc=new TextEncoder();
+  const core='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Q4 Salary Revision Plan</dc:title><dc:creator>Nikhil Kumar Jha</dc:creator><cp:lastModifiedBy>Priya Sharma</cp:lastModifiedBy><cp:keywords>salary, confidential</cp:keywords><dcterms:created xsi:type="dcterms:W3CDTF">2026-12-18T10:24:00Z</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-24T21:07:00Z</dcterms:modified><cp:revision>14</cp:revision></cp:coreProperties>';
+  const app='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Microsoft Office Word</Application><Company>Acme Consulting Pvt Ltd</Company><Manager>Rahul Verma</Manager><Template>C:\\Users\\nikhil.jha\\Templates\\Internal.dotx</Template><TotalTime>187</TotalTime><Pages>6</Pages><Words>2140</Words></Properties>';
+  const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Sample document body. Metadata lives in docProps, not here.</w:t></w:r></w:p></w:body></w:document>';
+  const types='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>';
+  const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>';
+  const bytes=zipStore([
+    {name:"[Content_Types].xml",data:enc.encode(types)},
+    {name:"_rels/.rels",data:enc.encode(rels)},
+    {name:"word/document.xml",data:enc.encode(doc)},
+    {name:"docProps/core.xml",data:enc.encode(core)},
+    {name:"docProps/app.xml",data:enc.encode(app)}]);
+  return{name:"Q4_Salary_Revision_Plan.docx",bytes};
+}
+function samplePDF(){
+  const content="BT /F1 18 Tf 72 720 Td (Quarterly business review) Tj ET";
+  const objs=[
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+    "<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    "<< /Title (Q4 Business Review - Internal) /Author (Nikhil Kumar Jha) /Creator (Microsoft Word) /Producer (Acme PDF Engine 4.2) /Subject (Internal review, do not circulate) /Keywords (revenue, headcount, confidential) /CreationDate (D:20261218102400+05'30') /ModDate (D:20261224210700+05'30') >>"];
+  let pdf="%PDF-1.4\n";const offsets=[];
+  objs.forEach((o,i)=>{offsets.push(pdf.length);pdf+=(i+1)+" 0 obj\n"+o+"\nendobj\n"});
+  const xref=pdf.length;
+  pdf+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n";
+  for(const o of offsets)pdf+=String(o).padStart(10,"0")+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(objs.length+1)+" /Root 1 0 R /Info 6 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  return{name:"Q4_Business_Review_Internal.pdf",bytes:new TextEncoder().encode(pdf)};
+}
+
+/* ---- UI ---- */
+let current=null,cleaned=null;
+const RISK_COLOR={CRITICAL:"#f87171",HIGH:"#fb923c",MEDIUM:"#fbbf24",LOW:"#38bdf8",CLEAN:"#4ade80"};
+function setStatus(t){$("#status").textContent=t||""}
+async function handleFile(name,bytes,lastModified){
+  setStatus("Extracting metadata from "+name+" …");
+  try{
+    const res=await extractAll(bytes,name,lastModified);
+    current={name,bytes,...res};cleaned=null;
+    renderResults();setStatus("");
+    $("#report").classList.add("hidden");
+    $("#results").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(err){setStatus("Could not read that file: "+err.message)}
+}
+function renderResults(){
+  const{fields,risk,format,sha256,size,name}=current;
+  $("#results").classList.remove("hidden");
+  $("#resTitle").textContent="What "+name+" reveals";
+  $("#fileKv").innerHTML=
+    "<div><dt>Format</dt><dd>"+esc(format.toUpperCase())+"</dd></div>"+
+    "<div><dt>Size</dt><dd>"+fmtSize(size)+"</dd></div>"+
+    "<div><dt>Fields extracted</dt><dd>"+fields.length+"</dd></div>"+
+    "<div><dt>Sensitive fields</dt><dd>"+fields.filter(f=>f.severity!=="info").length+"</dd></div>"+
+    (sha256?"<div><dt>SHA-256</dt><dd title='"+sha256+"'>"+sha256.slice(0,16)+"…</dd></div>":"");
+  $("#riskScore").textContent=risk.score;
+  $("#riskScore").style.color=RISK_COLOR[risk.level];
+  $("#riskLevel").textContent=risk.level+" PRIVACY RISK";
+  $("#riskLevel").style.color=RISK_COLOR[risk.level];
+  $("#riskBar").style.width=risk.score+"%";
+  $("#riskBar").style.background=RISK_COLOR[risk.level];
+  $("#riskSummary").textContent=risk.summary;
+  const wrap=$("#fieldsWrap");wrap.innerHTML="";
+  for(const cat of CATS){
+    const list=fields.filter(f=>f.category===cat);
+    if(!list.length)continue;
+    const head=document.createElement("div");head.className="cat";
+    head.innerHTML="<h3>"+cat+"</h3><span class='cnt'>"+list.length+" field"+(list.length>1?"s":"")+"</span>"+
+      "<button data-cat='"+cat+"'>toggle all</button>";
+    wrap.appendChild(head);
+    for(const f of list){
+      const row=document.createElement("label");row.className="field";
+      const checked=f.removable&&f.severity!=="info";
+      row.innerHTML="<input type='checkbox' data-id='"+f.id+"' data-key='"+esc(f.key)+"' data-cat='"+cat+"' "+
+        (checked?"checked":"")+(f.removable?"":"disabled")+">"+
+        "<span><span class='lab'>"+esc(f.label)+"</span> "+
+        (f.maps?"<a href='"+f.maps+"' target='_blank' rel='noopener'>view on map ↗</a>":"")+
+        "<div class='val'>"+esc(f.value)+"</div>"+
+        (f.severity!=="info"?"<div class='why'>"+esc(f.explanation)+"</div>":"")+
+        "<div class='src'>"+esc(f.source)+"</div></span>"+
+        "<span class='sev "+f.severity+"'>"+f.severity.toUpperCase()+"</span>";
+      wrap.appendChild(row);
+    }
+  }
+  wrap.querySelectorAll(".cat button").forEach(btn=>btn.addEventListener("click",e=>{
+    e.preventDefault();
+    const boxes=[...wrap.querySelectorAll("input[data-cat='"+btn.dataset.cat+"']:not(:disabled)")];
+    const target=!boxes.every(b=>b.checked);
+    boxes.forEach(b=>b.checked=target);updateSelNote();
+  }));
+  wrap.querySelectorAll("input[type=checkbox]").forEach(b=>b.addEventListener("change",updateSelNote));
+  updateSelNote();
+}
+function selectedKeys(){
+  return new Set([...document.querySelectorAll("#fieldsWrap input:checked")].map(b=>b.dataset.key));
+}
+function updateSelNote(){
+  const n=selectedKeys().size;
+  $("#selNote").textContent=n?n+" field"+(n>1?"s":"")+" selected for removal. Original file stays untouched.":"Select at least one field to remove.";
+  $("#sanitiseBtn").disabled=n===0;
+}
+$("#selAll").addEventListener("click",()=>{
+  document.querySelectorAll("#fieldsWrap input:not(:disabled)").forEach(b=>{
+    const f=current.fields.find(x=>x.id===b.dataset.id);b.checked=f&&f.severity!=="info";});
+  updateSelNote();
+});
+$("#selNone").addEventListener("click",()=>{
+  document.querySelectorAll("#fieldsWrap input").forEach(b=>b.checked=false);updateSelNote();
+});
+$("#sanitiseBtn").addEventListener("click",async()=>{
+  if(!current)return;
+  const removeKeys=selectedKeys();
+  setStatus("Sanitising and re-scanning the clean copy …");
+  try{
+    const{bytes,notes}=await sanitiseAll(current.bytes,current.name,current.format,removeKeys);
+    const rename=removeKeys.has("file:name");
+    const ext=current.name.includes(".")?"."+current.name.split(".").pop():"";
+    const cleanName=rename?"clean-file"+ext:current.name.replace(/(\.[^.]+)?$/,"-clean$1");
+    const after=await extractAll(bytes,cleanName,null);
+    // derived pattern fields (email/phone/path found inside a parent field)
+    // count as removed when their parent field is removed
+    const isRemoved=f=>removeKeys.has(f.key)||[...removeKeys].some(k=>f.key.startsWith(k+":"));
+    const removed=current.fields.filter(isRemoved);
+    const kept=current.fields.filter(f=>!isRemoved(f)).map(f=>
+      f.key==="file:size"?{...f,value:fmtSize(bytes.length)+" (clean copy)"}:f);
+    // verification: selected keys (except file:name, replaced) must be absent in re-scan
+    const afterKeys=new Set(after.fields.map(f=>f.key));
+    const residual=[...removeKeys].filter(k=>k!=="file:name"&&afterKeys.has(k)&&
+      after.fields.find(f=>f.key===k&&f.severity!=="info"));
+    cleaned={bytes,name:cleanName,removed,kept,notes,after,residual,removeKeys};
+    renderReport();setStatus("");
+    $("#report").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(err){setStatus("Sanitisation failed: "+err.message)}
+});
+function renderReport(){
+  const{after,removed,kept,notes,residual,name,bytes}=cleaned;
+  $("#report").classList.remove("hidden");
+  $("#beforeAfter").innerHTML=
+    "<span class='pill'>Before: "+current.risk.score+"/100 "+current.risk.level+"</span>"+
+    "<span class='arrow'>→</span>"+
+    "<span class='pill'>After: "+after.risk.score+"/100 "+after.risk.level+"</span>"+
+    "<span class='pill'>"+esc(name)+" · "+fmtSize(bytes.length)+"</span>";
+  const vb=$("#verifyBox");
+  if(residual.length){
+    vb.className="verify warn";
+    vb.innerHTML="⚠ <b>Verification:</b> re-scan still finds "+residual.length+" selected field(s) ("+
+      residual.map(esc).join(", ")+"). Some containers are stripped as a whole or not at all — see notes below. Nothing is hidden from you.";
+  }else{
+    vb.className="verify";
+    vb.innerHTML="✓ <b>Verified:</b> the clean copy was re-scanned and none of the "+removed.length+
+      " selected field(s) remain. "+(after.risk.score>0?"Remaining risk comes only from fields you chose to keep.":"This file is now clean.");
+  }
+  $("#removedList").innerHTML=removed.length?removed.map(f=>"<li><b>"+esc(f.label)+"</b> — "+esc(f.value)+"</li>").join(""):"<li>Nothing</li>";
+  $("#keptList").innerHTML=kept.length?kept.map(f=>"<li><b>"+esc(f.label)+"</b> — "+esc(f.value)+"</li>").join(""):"<li>Nothing</li>";
+  $("#reportNotes").textContent=notes.join(" ");
+}
+function download(name,bytes,type){
+  const url=URL.createObjectURL(new Blob([bytes],{type:type||"application/octet-stream"}));
+  const a=document.createElement("a");a.href=url;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function reportMarkdown(){
+  const{after,removed,kept,notes,residual,name}=cleaned;
+  const lines=["# MetaScrub final report","",
+    "- Original file: "+current.name+" ("+current.format.toUpperCase()+", "+fmtSize(current.size)+")",
+    "- SHA-256 (original): "+(current.sha256||"n/a"),
+    "- Clean file: "+name,
+    "- Privacy risk: "+current.risk.score+"/100 "+current.risk.level+" → "+after.risk.score+"/100 "+after.risk.level,
+    "- Verification: "+(residual.length?"RESIDUAL FIELDS REMAIN: "+residual.join(", "):"re-scan confirms all selected fields are gone"),
+    "","## Detected metadata (before)",""];
+  for(const f of current.fields)lines.push("- ["+f.severity.toUpperCase()+"] "+f.label+" ("+f.category+", "+f.source+"): "+f.value);
+  lines.push("","## Removed","");
+  for(const f of removed)lines.push("- "+f.label+": "+f.value);
+  lines.push("","## Kept","");
+  for(const f of kept)lines.push("- "+f.label+": "+f.value);
+  lines.push("","## Notes","",...notes.map(n=>"- "+n),"","Generated locally by MetaScrub — the file was never uploaded.");
+  return lines.join("\n");
+}
+$("#dlClean").addEventListener("click",()=>cleaned&&download(cleaned.name,cleaned.bytes));
+$("#dlReport").addEventListener("click",()=>cleaned&&download("metascrub-report.md",new TextEncoder().encode(reportMarkdown()),"text/markdown"));
+$("#dlJson").addEventListener("click",()=>{
+  if(!cleaned)return;
+  const data={tool:"MetaScrub",original:{name:current.name,format:current.format,size:current.size,sha256:current.sha256,risk:current.risk,fields:current.fields},
+    clean:{name:cleaned.name,size:cleaned.bytes.length,risk:cleaned.after.risk,fields:cleaned.after.fields},
+    removed:cleaned.removed,kept:cleaned.kept,notes:cleaned.notes,residual:cleaned.residual};
+  download("metascrub-report.json",new TextEncoder().encode(JSON.stringify(data,null,2)),"application/json");
+});
+$("#againBtn").addEventListener("click",()=>{
+  $("#results").classList.add("hidden");$("#report").classList.add("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+/* drop / pick / samples */
+const drop=$("#drop"),input=$("#fileInput");
+drop.addEventListener("click",()=>input.click());
+drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click()}});
+["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",async e=>{
+  const f=e.dataTransfer.files[0];if(!f)return;
+  handleFile(f.name,new Uint8Array(await f.arrayBuffer()),f.lastModified);
+});
+input.addEventListener("change",async()=>{
+  const f=input.files[0];if(!f)return;
+  handleFile(f.name,new Uint8Array(await f.arrayBuffer()),f.lastModified);
+  input.value="";
+});
+document.querySelectorAll("[data-sample]").forEach(btn=>btn.addEventListener("click",()=>{
+  const s=btn.dataset.sample==="photo"?samplePhoto():btn.dataset.sample==="doc"?sampleDoc():samplePDF();
+  handleFile(s.name,s.bytes,Date.now());
+}));
+</script>
+</body>
+</html>
