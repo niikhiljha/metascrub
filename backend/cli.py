@@ -6,7 +6,7 @@
 
 Without --remove it prints the extraction + privacy-risk report.
 With --remove (or --out, which defaults to removing every category) it
-sanitises selectively, writes the cleaned file if --out is given, and
+sanitises selectively, writes the cleaned file if --out is given and
 verifies by re-extracting the cleaned bytes.
 """
 from __future__ import annotations
@@ -28,14 +28,14 @@ _SEV_MARK = {"critical": "[CRITICAL]", "high": "[HIGH]", "medium": "[MEDIUM]",
 
 def build_report(result, clean_result=None) -> str:
     lines = []
-    lines.append("MetaScrub report — %s" % result["filename"])
+    lines.append("MetaScrub report: %s" % result["filename"])
     lines.append("=" * len(lines[0]))
     lines.append("Format: %s   Size: %d bytes   Engine: %s"
                  % (result["format"], result["size_bytes"], result["engine"]))
     lines.append("SHA-256: %s" % result["sha256"])
     risk = result["risk"]
     lines.append("")
-    lines.append("Privacy risk: %d/100 (%s) — %d sensitive field(s)"
+    lines.append("Privacy risk: %d/100 (%s), %d sensitive field(s)"
                  % (risk["score"], risk["level"].upper(),
                     result["sensitive_count"]))
     lines.append(risk["summary"])
@@ -50,7 +50,7 @@ def build_report(result, clean_result=None) -> str:
         for f in group:
             lines.append("  %s %s: %s" % (_SEV_MARK[f["severity"]],
                                           f["label"], f["value"]))
-            lines.append("      source: %s — %s" % (f["source"], f["explanation"]))
+            lines.append("      source: %s. %s" % (f["source"], f["explanation"]))
         lines.append("")
     if clean_result is not None:
         lines.append("Sanitisation")
@@ -72,7 +72,7 @@ def build_report(result, clean_result=None) -> str:
 
 def build_markdown_report(result, clean_result=None) -> str:
     risk = result["risk"]
-    lines = ["# MetaScrub report — `%s`" % result["filename"], "",
+    lines = ["# MetaScrub report: `%s`" % result["filename"], "",
              "- **Format:** %s" % result["format"],
              "- **Size:** %d bytes" % result["size_bytes"],
              "- **SHA-256:** `%s`" % result["sha256"],
@@ -113,7 +113,7 @@ def build_markdown_report(result, clean_result=None) -> str:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="metascrub",
-        description="Extract metadata, assess privacy risk, and selectively "
+        description="Extract metadata, assess privacy risk and selectively "
                     "sanitise JPEG/PNG/PDF/DOCX/XLSX/PPTX/MP3 files.")
     parser.add_argument("file", help="file to inspect")
     parser.add_argument("--json", action="store_true",

@@ -1,44 +1,44 @@
-# MetaScrub — Check what your photo or file secretly shares
+# MetaScrub: check what your photo or file secretly shares
 
 **Live: https://metascrub-alpha.vercel.app**
 
-**Photo ya file bhejne se pehle usme chhupi tumhari jaankari saaf karo.**
+**Before you share a photo or file, remove the hidden details inside it.**
 
-Maan lo tumhare paas ghar par li gayi ek photo hai aur tum use kisi anjaan
-ko bhejne wale ho. Photo ke andar chhupa ho sakta hai ki wo kahan li gayi
-thi, kis phone se li gayi aur kab — aur ye sab photo ke saath chala jata
-hai. Yahan pehle dekho andar kya chhupa hai, jo nahi bhejna use hatao, aur
-saaf copy download karo. Hum saaf copy ko dobara check karke dikhate hain ki
-jaankari sach me gayi. Sab kuch browser me hota hai — file kahin upload nahi
-hoti. Live page par ek click me nakli photo ka example chalta hai.
+Imagine you have a photo taken at home and you are about to send it to
+someone you do not know. Hidden inside the photo could be where it was
+taken, which phone took it and when. All of that travels with the photo.
+Here you can see what is hidden, remove what you do not want to share and
+download a clean copy. We check the clean copy again and show you the
+details are really gone. Everything happens in your browser. Your file is
+never uploaded. The live page runs a made-up photo example with one click.
 
 Built by **Nikhil Kumar Jha**, Software Engineer (Python · FastAPI · LangGraph · Graph RAG · MCP · AWS).
 
 ## How it works, in five steps
 
-1. **Look inside** — read the hidden details stored in the file (the
+1. **Look inside.** Read the hidden details stored in the file (the
    technical name is “metadata”: EXIF in photos, document properties in
-   Office files, ID3 tags in MP3s, and so on). The Python version also
+   Office files, ID3 tags in MP3s and so on). The Python version also
    uses **ExifTool** automatically when it is installed.
-2. **Spot the private bits** — location, names, dates and device details
-   get marked, plus emails, phone numbers and computer folder paths hiding
+2. **Spot the private bits.** Location, names, dates and device details
+   get marked. So do emails, phone numbers and computer folder paths hiding
    inside other details.
-3. **How risky is it?** — every detail gets a group (location, identity,
-   company, device, time, software…), a simple severity, and a plain
-   sentence saying why it matters. The file gets a 0–100 risk score.
-4. **Remove what you pick** — tick the details that should go. You get a
+3. **How risky is it?** Every detail gets a group (location, identity,
+   company, device, time, software…), a simple severity and a plain
+   sentence saying why it matters. The file gets a 0 to 100 risk score.
+4. **Remove what you pick.** Tick the details that should go. You get a
    clean copy; your original is never changed. The photo itself and the
    words in your document stay exactly as they were.
-5. **Check the clean copy** — we look inside it again and show before vs
+5. **Check the clean copy.** We look inside it again and show before vs
    after: what is gone, what stayed. Download the clean file, plus a
    short summary if you want one.
 
 ## Your file stays yours
 
 Everything happens **in your browser tab**. Your file is never uploaded,
-stored or logged — a privacy tool should not ask you to hand over the very
+stored or logged. A privacy tool should not ask you to hand over the very
 file you are worried about. Made-up sample files (a photo with a location,
-a Word document, a PDF) let you try it first without using a real file.
+a Word document and a PDF) let you try it first without using a real file.
 
 ## Supported formats
 
@@ -53,15 +53,15 @@ a Word document, a PDF) let you try it first without using a real file.
 ## Architecture
 
 ```
-index.html              Web tool — full JS engine, no build step, mobile responsive
+index.html              Web tool: full JS engine, no build step, mobile responsive
 backend/meta_engine.py  Python engine (pure stdlib) + optional ExifTool merge
 backend/cli.py          CLI: report, selective removal, Markdown report, verification
 backend/main.py         FastAPI: GET /health, POST /extract, POST /sanitise (in-memory only)
 tests/                  22 unittest cases with synthetic fixtures for every format
 ```
 
-The browser engine and the Python engine implement the same field model,
-categories and severities, so a report from either surface reads the same.
+The browser engine and the Python engine use the same field model,
+categories and severities. A report from either surface reads the same.
 
 ## Run locally
 
@@ -80,7 +80,7 @@ uvicorn backend.main:app --reload
 # POST /extract   {"filename": "photo.jpg", "content_base64": "..."}
 # POST /sanitise  {"filename": "photo.jpg", "content_base64": "...", "remove_categories": ["location", "identity"]}
 
-# Web tool: open index.html, or serve the folder
+# Web tool: open index.html or serve the folder
 python -m http.server 8000
 ```
 

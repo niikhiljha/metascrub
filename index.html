@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MetaScrub — Photo ya file bhejne se pehle usme chhupi tumhari jaankari saaf karo</title>
-<meta name="description" content="Drop a photo, PDF or Word file and see the hidden details inside it — location, name, device, dates. Remove what you don't want to share and download a clean copy. Your file never leaves your browser.">
+<title>MetaScrub: Remove hidden details from photos and files before you share them</title>
+<meta name="description" content="Drop a photo, PDF or Word file and see the hidden details inside it, like location, name, device and dates. Remove what you do not want to share and download a clean copy. Your file never leaves your browser.">
 <style>
 :root{--bg:#0b1116;--panel:#121c24;--panel2:#16242f;--line:#223746;--text:#e8f1f6;--muted:#9db4c2;--teal:#2dd4bf;--teal-d:#0d9488;--amber:#fbbf24;--red:#f87171;--orange:#fb923c;--green:#4ade80;--radius:16px}
 *{box-sizing:border-box}
@@ -106,17 +106,18 @@ button.bigtry{font-size:16px;font-weight:800;padding:14px 22px;min-height:54px;b
 </header>
 
 <section class="hero">
-  <h1>Photo ya file bhejne se pehle <em>usme chhupi tumhari jaankari saaf karo</em></h1>
-  <p>Har photo aur file ke andar kuch jaankari chhupi hoti hai — photo kahan li gayi, document kisne banaya,
-  kis phone ya computer se bana. Yahan wo jaankari dekho, jo nahi bhejna use hatao, aur saaf copy download karo.
-  Sab kuch isi page par hota hai — tumhari file tumhare phone ya computer se bahar nahi jaati.</p>
+  <h1>Before you share a photo or file, <em>remove the hidden details inside it</em></h1>
+  <p>Every photo and file carries hidden details. A photo can hold where it was taken. A document can
+  hold who made it and on which computer. Here you can see those details, remove the ones you do not
+  want to share and download a clean copy. Everything happens on this page. Your file never leaves
+  your phone or computer.</p>
   <div class="example">
-    <p><b>Maan lo tumhare paas</b> ghar par li gayi ek photo hai aur tum use kisi anjaan ko bhejne wale ho.
-    Photo ke andar chhupa ho sakta hai ki wo kahan li gayi thi, kis phone se li gayi aur kab —
-    aur ye sab photo ke saath chala jata hai. Pehle yahan dekho andar kya chhupa hai, phir saaf copy bhejo.</p>
+    <p><b>Imagine you have</b> a photo taken at home and you are about to send it to someone you do not know.
+    Hidden inside the photo could be where it was taken, which phone took it and when.
+    All of that travels with the photo. Check what is hidden first, then send a clean copy.</p>
     <div class="tryrow">
-      <button class="btn bigtry" data-sample="photo" type="button">▶ Ek click me example dekho</button>
-      <span class="note">Nakli photo hai — kuch upload nahi karna, result turant dikhega.</span>
+      <button class="btn bigtry" data-sample="photo" type="button">▶ Try the example</button>
+      <span class="note">It uses a made-up photo. Nothing to upload. The result shows right away.</span>
     </div>
   </div>
 </section>
@@ -124,7 +125,7 @@ button.bigtry{font-size:16px;font-weight:800;padding:14px 22px;min-height:54px;b
 <section class="steps" aria-label="How it works">
   <div class="step"><div class="n">1</div><h3>Look inside</h3><p>We read the hidden details stored in the file. (The technical name is “metadata”.)</p></div>
   <div class="step"><div class="n">2</div><h3>Spot the private bits</h3><p>Location, names, dates and device details get marked.</p></div>
-  <div class="step"><div class="n">3</div><h3>How risky is it?</h3><p>Each detail gets a simple score, and we say why it matters.</p></div>
+  <div class="step"><div class="n">3</div><h3>How risky is it?</h3><p>Each detail gets a simple score and we say why it matters.</p></div>
   <div class="step"><div class="n">4</div><h3>Remove what you pick</h3><p>Tick what should go. We make a clean copy. Your original stays as it is.</p></div>
   <div class="step"><div class="n">5</div><h3>Check the clean copy</h3><p>We look inside the clean copy again, so you can see the details are really gone.</p></div>
 </section>
@@ -144,12 +145,12 @@ button.bigtry{font-size:16px;font-weight:800;padding:14px 22px;min-height:54px;b
 
 <section class="card hidden" id="results">
   <h2 id="resTitle">What this file reveals</h2>
-  <p class="sub">Here is everything hidden in this file. The private details are already ticked — untick anything you want to keep.</p>
+  <p class="sub">Here is everything hidden in this file. The private details are already ticked. Untick anything you want to keep.</p>
   <p class="meaning" id="plainMeaning"></p>
   <div class="summary">
     <dl class="kv" id="fileKv"></dl>
     <div class="riskbox">
-      <div class="riskscore" id="riskScore">–</div>
+      <div class="riskscore" id="riskScore">-</div>
       <div class="risklevel" id="riskLevel">RISK</div>
       <div class="riskbar"><i id="riskBar"></i></div>
       <p id="riskSummary"></p>
@@ -162,16 +163,16 @@ button.bigtry{font-size:16px;font-weight:800;padding:14px 22px;min-height:54px;b
   </div>
   <div id="fieldsWrap"></div>
   <div class="actions">
-    <button class="btn" id="sanitiseBtn">Remove ticked details — make my clean copy</button>
+    <button class="btn" id="sanitiseBtn">Remove ticked details and make my clean copy</button>
     <span class="note" id="selNote"></span>
   </div>
 </section>
 
 <section class="card hidden" id="report">
   <h2>Your clean copy is ready</h2>
-  <p class="sub">We checked the clean copy again. Here is what is gone, and what stayed.</p>
-  <p class="meaning"><b>Iska matlab hai:</b> ab ye saaf copy bhejoge to tick ki hui jaankari saamne wale ko
-  nahi milegi. Tumhari asli file jaisi thi, waisi hi hai — sirf ye nayi copy saaf hai.</p>
+  <p class="sub">We checked the clean copy again. Here is what is gone and what stayed.</p>
+  <p class="meaning"><b>What this means:</b> if you send this clean copy, the other person will not get
+  the details you ticked. Your original file is unchanged. Only this new copy is clean.</p>
   <div class="beforeafter" id="beforeAfter"></div>
   <div class="verify" id="verifyBox"></div>
   <div class="report-grid">
@@ -188,9 +189,9 @@ button.bigtry{font-size:16px;font-weight:800;padding:14px 22px;min-height:54px;b
 </section>
 
 <section class="grid3">
-  <div class="mini"><h3>For the curious: how it works</h3><p>Your browser reads the file directly — photo details (EXIF), PDF and Office document properties, MP3 tags and more. Nothing is sent anywhere. There is also a Python version in the code repo for people who prefer a command line or an API; it can use <b>ExifTool</b> too, if that is installed.</p></div>
-  <div class="mini"><h3>What stays the same</h3><ul><li>Your original file is never changed</li><li>The photo itself, and the words in your document, stay exactly as they were</li><li>Only the hidden details you ticked are removed</li><li>We check the clean copy before you download it</li></ul></div>
-  <div class="mini"><h3>What it can’t do</h3><ul><li>It can’t open password-protected files</li><li>Some PDFs hide details in a compressed corner we can’t read yet</li><li>Words you can see in the document are not hidden details — they stay</li><li>A photo only has a location if the camera saved one</li></ul></div>
+  <div class="mini"><h3>For the curious: how it works</h3><p>Your browser reads the file directly: photo details (EXIF), PDF and Office document properties, MP3 tags and more. Nothing is sent anywhere. There is also a Python version in the code repo for people who prefer a command line or an API; it can use <b>ExifTool</b> too, if that is installed.</p></div>
+  <div class="mini"><h3>What stays the same</h3><ul><li>Your original file is never changed</li><li>The photo itself and the words in your document stay exactly as they were</li><li>Only the hidden details you ticked are removed</li><li>We check the clean copy before you download it</li></ul></div>
+  <div class="mini"><h3>What it can’t do</h3><ul><li>It can’t open password-protected files</li><li>Some PDFs hide details in a compressed corner we can’t read yet</li><li>Words you can see in the document are not hidden details. They stay</li><li>A photo only has a location if the camera saved one</li></ul></div>
 </section>
 
 <footer>
@@ -208,13 +209,13 @@ const utf8=b=>new TextDecoder("utf-8",{fatal:false}).decode(b);
 const concat=parts=>{let n=parts.reduce((a,p)=>a+p.length,0),o=new Uint8Array(n),k=0;for(const p of parts){o.set(p,k);k+=p.length}return o};
 const fmtSize=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB";
 const CATS=["location","identity","organisation","device","time","software","content","technical"];
-const WHY={location:"Reveals where the file was created — often a home, office or exact spot on a map.",
-identity:"This can point to a real person — a name, account or contact detail.",
+const WHY={location:"Reveals where the file was created. Often a home, office or exact spot on a map.",
+identity:"This can point to a real person, like a name, account or contact detail.",
 organisation:"This names the company or team behind the file.",
 device:"This identifies the exact phone or camera. Serial numbers can link files to one owner.",
 time:"This shows when the file was made or edited.",
-software:"This shows which apps were used, and which version.",
-content:"This describes what is in the file — sometimes even parts that were deleted or cropped out.",
+software:"This shows which apps were used and which version.",
+content:"This describes what is in the file, sometimes even parts that were deleted or cropped out.",
 technical:"A harmless technical detail the file needs to display properly."};
 const SEV_W={critical:35,high:20,medium:10,low:4,info:0};
 let _fid=0;
@@ -357,7 +358,7 @@ function exifFields(tiff,source){
   if(g[6])fields.push(field("exif:gps:alt","GPS altitude",(Array.isArray(g[6].value)?g[6].value[0].toFixed(1):g[6].value)+" m","location","medium",source));
   if(g[7]||g[29])fields.push(field("exif:gps:time","GPS timestamp",[g[29]?.value,Array.isArray(g[7]?.value)?g[7].value.join(":"):""].filter(Boolean).join(" "),"time","high",source));
   if(g[17])fields.push(field("exif:gps:dir","GPS image direction",(Array.isArray(g[17].value)?g[17].value[0].toFixed(1):g[17].value)+"°","location","low",source));
-  if(tiff.thumb)fields.push(field("exif:thumbnail","Embedded thumbnail image","Present — can show an uncropped earlier version","content","medium",source));
+  if(tiff.thumb)fields.push(field("exif:thumbnail","Embedded thumbnail image","Present. It can show an uncropped earlier version","content","medium",source));
   return fields;
 }
 function rebuildTIFF(tiff,removeKeys){
@@ -453,7 +454,7 @@ function parseJPEG(b){
     }else if(s.marker===0xE1&&s.data&&latin1(s.data.subarray(0,29)).includes("xmp/1.0")){
       fields.push(...xmpFields(utf8(s.data),"XMP"));
     }else if(s.marker===0xED){
-      fields.push(field("jpeg:irb","Photoshop IRB block","Present — may contain captions, credits and history","content","medium","JPEG APP13"));
+      fields.push(field("jpeg:irb","Photoshop IRB block","Present. It may contain captions, credits and history","content","medium","JPEG APP13"));
     }else if(s.marker===0xFE&&s.data){
       fields.push(field("jpeg:comment","JPEG comment",utf8(s.data).trim(),"content","medium","JPEG COM"));
     }else if((s.marker===0xC0||s.marker===0xC2)&&s.data){
@@ -585,7 +586,7 @@ function parsePDF(b){
   if(xm)fields.push(...xmpFields(xm[0],"PDF XMP"));
   const pages=(text.match(/\/Type\s*\/Page[^s]/g)||[]).length;
   if(pages)fields.push(field("pdf:pages","Page count",pages,"technical","info","PDF structure",false));
-  if(/\/Encrypt\b/.test(text))fields.push(field("pdf:encrypted","Encryption","Document is encrypted — some metadata may be hidden","technical","low","PDF structure",false));
+  if(/\/Encrypt\b/.test(text))fields.push(field("pdf:encrypted","Encryption","Document is encrypted, so some hidden details may not show","technical","low","PDF structure",false));
   return{fields};
 }
 function sanitisePDF(b,removeKeys,notes){
@@ -688,7 +689,7 @@ async function parseOOXML(b){
       const re=/<property[^>]*name="([^"]+)"[^>]*>[\s\S]*?<vt:[^>]+>([^<]*)<\/vt:[^>]+>/g;let m;
       while((m=re.exec(xml)))fields.push(field("ooxml:custom:"+m[1],"Custom property: "+m[1],m[2].trim(),"organisation","medium","docProps/custom.xml"));
     }else if(e.name.startsWith("docProps/thumbnail")){
-      fields.push(field("ooxml:thumbnail","Document thumbnail preview","Present — shows first page","content","medium",e.name));
+      fields.push(field("ooxml:thumbnail","Document thumbnail preview","Present. It shows the first page","content","medium",e.name));
     }
   }
   return{fields,entries};
@@ -829,7 +830,7 @@ async function sanitiseAll(b,name,format,removeKeys){
   else if(format==="pdf")out=sanitisePDF(b,removeKeys,notes);
   else if(["docx","xlsx","pptx"].includes(format))out=await sanitiseOOXML(b,removeKeys,notes);
   else if(format==="mp3")out=sanitiseMP3(b,removeKeys,notes);
-  else{out=new Uint8Array(b);notes.push("No embedded-metadata parser for this format — copy is byte-identical. Rename it before sharing if the name itself is sensitive.")}
+  else{out=new Uint8Array(b);notes.push("There is no hidden-detail reader for this format, so the copy is byte-identical. Rename it before sharing if the name itself is sensitive.")}
   return{bytes:out,notes};
 }
 /* ---- samples (planted metadata, generated locally) ---- */
@@ -860,7 +861,7 @@ function samplePhoto(){
   const tiff=buildSampleTIFF();
   const payload=concat([new TextEncoder().encode("Exif\0\0"),tiff]);
   const app1=new Uint8Array(4);app1.set([0xFF,0xE1,((payload.length+2)>>8)&255,(payload.length+2)&255]);
-  const comment=new TextEncoder().encode("Family trip — call me at +91 98765 43210");
+  const comment=new TextEncoder().encode("Family trip. Call me at +91 98765 43210");
   const com=new Uint8Array(4);com.set([0xFF,0xFE,((comment.length+2)>>8)&255,(comment.length+2)&255]);
   return{name:"IMG_20261220_home.jpg",bytes:concat([jpg.subarray(0,2),app1,payload,com,comment,jpg.subarray(2)])};
 }
@@ -931,10 +932,10 @@ function renderResults(){
   const priv=fields.filter(f=>f.severity!=="info");
   const hasLoc=priv.some(f=>f.category==="location"), hasWho=priv.some(f=>f.category==="identity"||f.category==="organisation");
   $("#plainMeaning").innerHTML=priv.length
-    ? "<b>Iska matlab hai:</b> is file ko aise hi bhejoge to saamne wala "+priv.length+" chhupi jaankari dekh sakta hai"+
-      (hasLoc?" — isme ye bhi hai ki ye file kahan bani thi":"")+(hasWho?", aur kisne banayi thi":"")+
-      ". Neeche tick ki hui jaankari hata doge, to saaf copy me ye sab nahi jayega."
-    : "<b>Iska matlab hai:</b> is file me chhupi private jaankari nahi mili — ise aise hi bhej sakte ho.";
+    ? "<b>What this means:</b> if you send this file as it is, the other person can see "+priv.length+" hidden details"+
+      (hasLoc?", including where this file was made":"")+(hasWho?(hasLoc?" and who made it":", including who made it"):"")+
+      ". Remove the ticked details below and none of that will go with the clean copy."
+    : "<b>What this means:</b> no hidden private details were found in this file. You can send it as it is.";
   const wrap=$("#fieldsWrap");wrap.innerHTML="";
   for(const cat of CATS){
     const list=fields.filter(f=>f.category===cat);
@@ -995,7 +996,7 @@ $("#sanitiseBtn").addEventListener("click",async()=>{
     // Removed/Kept come from the re-scan, not from the selection: derived
     // pattern fields (email/phone/path inside a parent) and whole-container
     // strips (XMP packet, JPEG comment) are gone in the clean copy even when
-    // they were never individually selected, and a selected field that
+    // they were never individually selected and a selected field that
     // survived is honestly listed under Kept next to the residual warning.
     const afterByKey=new Map(after.fields.map(f=>[f.key,f]));
     const isGone=f=>{
@@ -1029,14 +1030,14 @@ function renderReport(){
   if(residual.length){
     vb.className="verify warn";
     vb.innerHTML="⚠ <b>Honest check:</b> we looked again and "+residual.length+" ticked detail(s) are still there ("+
-      residual.map(esc).join(", ")+"). Some parts of a file can only be removed as a whole, or not at all — see the notes below. We would rather tell you than hide it.";
+      residual.map(esc).join(", ")+"). Some parts of a file can only be removed as a whole or not at all. See the notes below. We would rather tell you than hide it.";
   }else{
     vb.className="verify";
-    vb.innerHTML="✓ <b>Checked:</b> we looked inside the clean copy again, and none of the "+removed.length+
+    vb.innerHTML="✓ <b>Checked:</b> we looked inside the clean copy again and none of the "+removed.length+
       " detail(s) listed as gone are still there. "+(after.risk.score>0?"Anything left is only what is listed as still in the copy.":"This file is clean now.");
   }
-  $("#removedList").innerHTML=removed.length?removed.map(f=>"<li><b>"+esc(f.label)+"</b> — "+esc(f.value)+"</li>").join(""):"<li>Nothing</li>";
-  $("#keptList").innerHTML=kept.length?kept.map(f=>"<li><b>"+esc(f.label)+"</b> — "+esc(f.value)+"</li>").join(""):"<li>Nothing</li>";
+  $("#removedList").innerHTML=removed.length?removed.map(f=>"<li><b>"+esc(f.label)+"</b>: "+esc(f.value)+"</li>").join(""):"<li>Nothing</li>";
+  $("#keptList").innerHTML=kept.length?kept.map(f=>"<li><b>"+esc(f.label)+"</b>: "+esc(f.value)+"</li>").join(""):"<li>Nothing</li>";
   $("#reportNotes").textContent=notes.join(" ");
 }
 function download(name,bytes,type){
@@ -1058,7 +1059,7 @@ function reportMarkdown(){
   for(const f of removed)lines.push("- "+f.label+": "+f.value);
   lines.push("","## Kept","");
   for(const f of kept)lines.push("- "+f.label+": "+f.value);
-  lines.push("","## Notes","",...notes.map(n=>"- "+n),"","Generated locally by MetaScrub — the file was never uploaded.");
+  lines.push("","## Notes","",...notes.map(n=>"- "+n),"","Generated locally by MetaScrub. The file was never uploaded.");
   return lines.join("\n");
 }
 $("#dlClean").addEventListener("click",()=>cleaned&&download(cleaned.name,cleaned.bytes));

@@ -4,8 +4,8 @@ Run locally:
     pip install -r requirements.txt
     uvicorn backend.main:app --reload
 
-Endpoints accept the file as base64 JSON and work purely in memory —
-nothing is stored. The same engine powers the CLI (backend/cli.py).
+Endpoints accept the file as base64 JSON and work purely in memory.
+Nothing is stored. The same engine powers the CLI (backend/cli.py).
 """
 import base64
 import binascii

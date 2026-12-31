@@ -409,7 +409,7 @@ def _format_value(v):
 def _tiff_fields(entries, source):
     fields = []
     gps = {e["tag"]: e for e in entries if e["ifd"] == "gps"}
-    # Combined decimal coordinates — the single most sensitive EXIF item.
+    # Combined decimal coordinates: the single most sensitive EXIF item.
     if 2 in gps and 4 in gps:
         def dms(entry):
             vals = entry["value"] if isinstance(entry["value"], list) else [entry["value"]]
@@ -423,7 +423,7 @@ def _tiff_fields(entries, source):
         fields.append(_field(
             "gps_coordinates", "GPS coordinates",
             "%.6f, %.6f" % (lat, lon), "location", "critical", source,
-            "Exact latitude/longitude where the photo was taken — precise "
+            "Exact latitude and longitude where the photo was taken. Precise "
             "enough to identify a home, office or routine."))
     for e in entries:
         if e["tag"] in _POINTER_TAGS:
@@ -1380,7 +1380,7 @@ def extract_metadata(data: bytes, filename: str) -> dict:
     if extra:
         fields = _dedupe(fields + extra)
     fields = fields + _scan_sensitive_values(fields)
-    # Most severe first, then category, then label — stable report order.
+    # Most severe first, then category, then label: stable report order.
     order = {s: i for i, s in enumerate(SEVERITIES)}
     fields.sort(key=lambda f: (order[f["severity"]],
                                CATEGORIES.index(f["category"]), f["label"]))
