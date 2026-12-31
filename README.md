@@ -1,43 +1,44 @@
-# MetaScrub — Metadata Privacy Sanitiser
+# MetaScrub — Check what your photo or file secretly shares
 
 **Live: https://metascrub-alpha.vercel.app**
 
-Photos carry GPS coordinates. Documents carry author names, company names and
-edit history. MetaScrub shows you exactly what a file reveals, scores the
-privacy risk, removes the metadata you select, and hands back a verified clean
-copy with a final report.
+**Photo ya file bhejne se pehle usme chhupi tumhari jaankari saaf karo.**
+
+Maan lo tumhare paas ghar par li gayi ek photo hai aur tum use kisi anjaan
+ko bhejne wale ho. Photo ke andar chhupa ho sakta hai ki wo kahan li gayi
+thi, kis phone se li gayi aur kab — aur ye sab photo ke saath chala jata
+hai. Yahan pehle dekho andar kya chhupa hai, jo nahi bhejna use hatao, aur
+saaf copy download karo. Hum saaf copy ko dobara check karke dikhate hain ki
+jaankari sach me gayi. Sab kuch browser me hota hai — file kahin upload nahi
+hoti. Live page par ek click me nakli photo ka example chalta hai.
 
 Built by **Nikhil Kumar Jha**, Software Engineer (Python · FastAPI · LangGraph · Graph RAG · MCP · AWS).
 
-## The five steps
+## How it works, in five steps
 
-1. **Metadata extraction** — EXIF/TIFF, XMP, PNG text chunks, PDF info
-   dictionaries, Office document properties (`docProps`) and ID3 tags are
-   parsed from the file itself. The Python engine also merges **ExifTool**
-   output automatically when ExifTool is installed on the machine.
-2. **Sensitive information detection** — author details, timestamps, GPS
-   coordinates and device information are flagged, plus emails, phone numbers
-   and computer user-paths hiding inside other fields.
-3. **Privacy-risk assessment** — every field gets a category (location,
-   identity, organisation, device, time, software, content, technical), a
-   severity (critical → info), a plain-language explanation of what it
-   exposes, and the file gets a 0–100 risk score.
-4. **Sanitisation** — you select what to remove (per field in the web tool,
-   per category in the CLI/API). A clean copy is generated; the original is
-   never touched. Image pixels and document bodies stay byte-identical, PDF
-   edits preserve byte length so cross-references stay valid, and Office
-   packages are rebuilt with ZIP timestamps reset so the copy leaks no edit
-   time.
-5. **Final report** — before vs after risk, removed vs kept fields, and a
-   **re-scan verification** of the clean copy proving the selected fields are
-   gone. Download the clean file plus the report as Markdown or JSON.
+1. **Look inside** — read the hidden details stored in the file (the
+   technical name is “metadata”: EXIF in photos, document properties in
+   Office files, ID3 tags in MP3s, and so on). The Python version also
+   uses **ExifTool** automatically when it is installed.
+2. **Spot the private bits** — location, names, dates and device details
+   get marked, plus emails, phone numbers and computer folder paths hiding
+   inside other details.
+3. **How risky is it?** — every detail gets a group (location, identity,
+   company, device, time, software…), a simple severity, and a plain
+   sentence saying why it matters. The file gets a 0–100 risk score.
+4. **Remove what you pick** — tick the details that should go. You get a
+   clean copy; your original is never changed. The photo itself and the
+   words in your document stay exactly as they were.
+5. **Check the clean copy** — we look inside it again and show before vs
+   after: what is gone, what stayed. Download the clean file, plus a
+   short summary if you want one.
 
-## Privacy by architecture
+## Your file stays yours
 
-The web tool runs **100% in your browser** — files are never uploaded, stored
-or logged. A privacy tool should not ask you to hand over the very file you
-are worried about. Built-in sample files (photo with GPS, Word document, PDF)
-let you try the full flow without using a real file.
+Everything happens **in your browser tab**. Your file is never uploaded,
+stored or logged — a privacy tool should not ask you to hand over the very
+file you are worried about. Made-up sample files (a photo with a location,
+a Word document, a PDF) let you try it first without using a real file.
 
 ## Supported formats
 
@@ -86,17 +87,18 @@ python -m http.server 8000
 Install [ExifTool](https://exiftool.org/) and put it on PATH to have the
 Python engine merge its deeper tag set into every report automatically.
 
-## Honest limits
+## What it can't do
 
-- Password-protected or encrypted files cannot be read.
-- PDF metadata inside compressed object streams is not parsed (uncompressed
-  info dictionary and XMP are).
-- XMP packets, JPEG comments/IRB and ID3v1 are stripped as a whole when any
-  of their fields is selected, not field-by-field — verification reports any
-  residual honestly instead of claiming success.
-- Office scrubbing covers `docProps` and the thumbnail, not document body,
-  comments or track changes. Visible content is not metadata.
-- GPS only appears if the camera saved it.
+- It can't open password-protected files.
+- Some PDFs hide details in a compressed corner we can't read yet
+  (the normal, uncompressed details are read).
+- A few parts of a file can only be removed as a whole, not detail by
+  detail. If anything you ticked is still there, the check says so
+  plainly instead of claiming success.
+- For Office files we clean the document properties and thumbnail, not
+  the words, comments or tracked changes. Words you can see are not
+  hidden details.
+- A photo only has a location if the camera saved one.
 
 ## Licence
 

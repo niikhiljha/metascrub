@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MetaScrub — See what your file reveals. Remove it before you share.</title>
-<meta name="description" content="Extract file metadata, detect sensitive fields like GPS, author and device info, assess privacy risk, remove selected metadata and download a verified clean copy with a final report. Runs 100% in your browser — files are never uploaded.">
+<title>MetaScrub — Photo ya file bhejne se pehle usme chhupi tumhari jaankari saaf karo</title>
+<meta name="description" content="Drop a photo, PDF or Word file and see the hidden details inside it — location, name, device, dates. Remove what you don't want to share and download a clean copy. Your file never leaves your browser.">
 <style>
 :root{--bg:#0b1116;--panel:#121c24;--panel2:#16242f;--line:#223746;--text:#e8f1f6;--muted:#9db4c2;--teal:#2dd4bf;--teal-d:#0d9488;--amber:#fbbf24;--red:#f87171;--orange:#fb923c;--green:#4ade80;--radius:16px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#134e4a55,transparent),radial-gradient(700px 420px at 0% 0%,#1e3a5f44,transparent),var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html,body{overflow-x:hidden}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#134e4a55,transparent),radial-gradient(700px 420px at 0% 0%,#1e3a5f44,transparent),var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 a{color:var(--teal)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px 64px}
 header{padding:34px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -31,13 +31,13 @@ header{padding:34px 0 8px;display:flex;justify-content:space-between;align-items
 .drop.over{border-color:var(--teal);background:#0d2b2a}
 .drop .big{font-size:19px;font-weight:750;margin:0 0 6px}
 .drop p{color:var(--muted);margin:0 0 16px;font-size:14px}
-.btn{display:inline-block;background:var(--teal-d);color:#fff;border:0;border-radius:11px;padding:12px 20px;font-size:15px;font-weight:750;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--teal-d);color:#fff;border:0;border-radius:11px;padding:12px 20px;font-size:15px;font-weight:750;cursor:pointer;text-decoration:none;min-height:48px}
 .btn:hover{background:#0f766e}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
 .btn.ghost:hover{border-color:var(--teal)}
 .samples{margin-top:16px;color:var(--muted);font-size:13.5px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
-.chip{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:10px 16px;font-size:14px;cursor:pointer;min-height:44px}
 .chip:hover{border-color:var(--teal)}
 #status{margin:16px 0 0;color:var(--amber);font-size:14.5px;min-height:22px;text-align:center}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:22px}
@@ -59,9 +59,9 @@ header{padding:34px 0 8px;display:flex;justify-content:space-between;align-items
 .cat{margin:18px 0 8px;display:flex;align-items:center;gap:10px}
 .cat h3{margin:0;font-size:15px;text-transform:capitalize}
 .cat .cnt{color:var(--muted);font-size:12.5px}
-.cat button{background:none;border:0;color:var(--teal);cursor:pointer;font-size:12.5px;padding:0}
+.cat button{background:none;border:0;color:var(--teal);cursor:pointer;font-size:13.5px;padding:10px 8px;min-height:44px}
 .field{display:grid;grid-template-columns:26px 1fr auto;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#0f1a23;align-items:start}
-.field input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal-d)}
+.field input{width:24px;height:24px;margin-top:2px;accent-color:var(--teal-d)}
 .field .lab{font-weight:700;font-size:14.5px}
 .field .val{color:#cfe3ee;font-size:14px;word-break:break-word}
 .field .why{color:var(--muted);font-size:13px;margin-top:2px}
@@ -87,37 +87,56 @@ header{padding:34px 0 8px;display:flex;justify-content:space-between;align-items
 .mini ul{margin:6px 0 0;padding-left:17px}
 footer{margin-top:44px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .hidden{display:none!important}
-@media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}.summary,.report-grid,.grid3{grid-template-columns:1fr}.field{grid-template-columns:26px 1fr}.sev{grid-column:2;justify-self:start}}
+.example{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:20px}
+.example b{color:var(--teal)}
+.example p{margin:0;color:var(--muted);font-size:15.5px}
+.tryrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button.bigtry{font-size:16px;font-weight:800;padding:14px 22px;min-height:54px;border-radius:14px}
+.tryrow .note{color:var(--muted);font-size:13.5px}
+.meaning{color:var(--text);font-size:16px;background:#2dd4bf14;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}.summary,.report-grid,.grid3{grid-template-columns:1fr}.field{grid-template-columns:30px 1fr}.sev{grid-column:2;justify-self:start}}
+@media(max-width:520px){.wrap{padding:0 12px 48px}header{padding:22px 0 4px}.hero{padding:16px 0 4px}.hero h1{font-size:30px}.hero p{font-size:16px}button.bigtry{width:100%}.steps{grid-template-columns:1fr 1fr;gap:8px}.step{padding:11px}.drop{padding:28px 14px}.card{padding:16px}.actions .btn{flex:1 1 100%}.samples .chip{flex:1 1 42%}.kv dd{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div class="logo">Meta<span>Scrub</span></div>
-  <div class="badges"><span class="badge"><b>100% in-browser</b> · files never uploaded</span><span class="badge">JPG · PNG · PDF · DOCX · XLSX · PPTX · MP3</span></div>
+  <div class="badges"><span class="badge"><b>Free</b> · no sign-up · your file is never uploaded</span><span class="badge">JPG · PNG · PDF · DOCX · XLSX · PPTX · MP3</span></div>
 </header>
 
 <section class="hero">
-  <h1>See what your file reveals. <em>Remove it before you share.</em></h1>
-  <p>Photos carry GPS coordinates. Documents carry author names, company names and edit history. MetaScrub extracts that hidden metadata, scores the privacy risk, removes what you select, and hands back a verified clean copy with a final report.</p>
+  <h1>Photo ya file bhejne se pehle <em>usme chhupi tumhari jaankari saaf karo</em></h1>
+  <p>Har photo aur file ke andar kuch jaankari chhupi hoti hai — photo kahan li gayi, document kisne banaya,
+  kis phone ya computer se bana. Yahan wo jaankari dekho, jo nahi bhejna use hatao, aur saaf copy download karo.
+  Sab kuch isi page par hota hai — tumhari file tumhare phone ya computer se bahar nahi jaati.</p>
+  <div class="example">
+    <p><b>Maan lo tumhare paas</b> ghar par li gayi ek photo hai aur tum use kisi anjaan ko bhejne wale ho.
+    Photo ke andar chhupa ho sakta hai ki wo kahan li gayi thi, kis phone se li gayi aur kab —
+    aur ye sab photo ke saath chala jata hai. Pehle yahan dekho andar kya chhupa hai, phir saaf copy bhejo.</p>
+    <div class="tryrow">
+      <button class="btn bigtry" data-sample="photo" type="button">▶ Ek click me example dekho</button>
+      <span class="note">Nakli photo hai — kuch upload nahi karna, result turant dikhega.</span>
+    </div>
+  </div>
 </section>
 
 <section class="steps" aria-label="How it works">
-  <div class="step"><div class="n">1</div><h3>Metadata extraction</h3><p>EXIF, XMP and document properties are parsed from the file itself.</p></div>
-  <div class="step"><div class="n">2</div><h3>Sensitive detection</h3><p>Author details, timestamps, GPS and device info are flagged.</p></div>
-  <div class="step"><div class="n">3</div><h3>Privacy-risk assessment</h3><p>Every field gets a severity and a plain-language reason.</p></div>
-  <div class="step"><div class="n">4</div><h3>Sanitisation</h3><p>You pick what goes. A clean copy is generated — the original is untouched.</p></div>
-  <div class="step"><div class="n">5</div><h3>Final report</h3><p>Before vs after, removed vs kept, re-scan verification, downloads.</p></div>
+  <div class="step"><div class="n">1</div><h3>Look inside</h3><p>We read the hidden details stored in the file. (The technical name is “metadata”.)</p></div>
+  <div class="step"><div class="n">2</div><h3>Spot the private bits</h3><p>Location, names, dates and device details get marked.</p></div>
+  <div class="step"><div class="n">3</div><h3>How risky is it?</h3><p>Each detail gets a simple score, and we say why it matters.</p></div>
+  <div class="step"><div class="n">4</div><h3>Remove what you pick</h3><p>Tick what should go. We make a clean copy. Your original stays as it is.</p></div>
+  <div class="step"><div class="n">5</div><h3>Check the clean copy</h3><p>We look inside the clean copy again, so you can see the details are really gone.</p></div>
 </section>
 
 <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose a file to inspect">
-  <p class="big">Drop a file here, or click to choose</p>
-  <p>Processed locally in this tab. Nothing is sent to a server, nothing is stored.</p>
-  <span class="btn">Choose file</span>
+  <p class="big">Drop your file here</p>
+  <p>…or click to choose one. Photo, PDF, Word, Excel, PowerPoint or MP3. Nothing is uploaded or saved.</p>
+  <span class="btn">Choose a file</span>
   <input type="file" id="fileInput" class="hidden" accept=".jpg,.jpeg,.png,.pdf,.docx,.xlsx,.pptx,.mp3,image/jpeg,image/png,application/pdf,audio/mpeg">
 </div>
-<div class="samples">No file handy? Try a sample with planted metadata:
-  <button class="chip" data-sample="photo">📷 Photo with GPS</button>
+<div class="samples">Just want to see how it works? Try one of these made-up files:
+  <button class="chip" data-sample="photo">📷 Photo with a location</button>
   <button class="chip" data-sample="doc">📄 Word document</button>
   <button class="chip" data-sample="pdf">🧾 PDF</button>
 </div>
@@ -125,7 +144,8 @@ footer{margin-top:44px;color:var(--muted);font-size:13.5px;border-top:1px solid 
 
 <section class="card hidden" id="results">
   <h2 id="resTitle">What this file reveals</h2>
-  <p class="sub">Steps 1–3: extraction, sensitive detection and privacy-risk assessment. Tick what step 4 should remove.</p>
+  <p class="sub">Here is everything hidden in this file. The private details are already ticked — untick anything you want to keep.</p>
+  <p class="meaning" id="plainMeaning"></p>
   <div class="summary">
     <dl class="kv" id="fileKv"></dl>
     <div class="riskbox">
@@ -136,39 +156,41 @@ footer{margin-top:44px;color:var(--muted);font-size:13.5px;border-top:1px solid 
     </div>
   </div>
   <div class="toolbar" style="margin-top:20px">
-    <strong>Fields found</strong><span class="sp"></span>
-    <button class="chip" id="selAll">Select all sensitive</button>
-    <button class="chip" id="selNone">Select none</button>
+    <strong>Hidden details found</strong><span class="sp"></span>
+    <button class="chip" id="selAll">Tick all private details</button>
+    <button class="chip" id="selNone">Untick all</button>
   </div>
   <div id="fieldsWrap"></div>
   <div class="actions">
-    <button class="btn" id="sanitiseBtn">Remove selected &amp; create clean copy</button>
+    <button class="btn" id="sanitiseBtn">Remove ticked details — make my clean copy</button>
     <span class="note" id="selNote"></span>
   </div>
 </section>
 
 <section class="card hidden" id="report">
-  <h2>Final report</h2>
-  <p class="sub">Step 5: the clean copy was re-scanned to verify the removal — this is proof, not a promise.</p>
+  <h2>Your clean copy is ready</h2>
+  <p class="sub">We checked the clean copy again. Here is what is gone, and what stayed.</p>
+  <p class="meaning"><b>Iska matlab hai:</b> ab ye saaf copy bhejoge to tick ki hui jaankari saamne wale ko
+  nahi milegi. Tumhari asli file jaisi thi, waisi hi hai — sirf ye nayi copy saaf hai.</p>
   <div class="beforeafter" id="beforeAfter"></div>
   <div class="verify" id="verifyBox"></div>
   <div class="report-grid">
-    <div><h3>Removed</h3><ul id="removedList"></ul></div>
-    <div><h3>Kept</h3><ul id="keptList"></ul></div>
+    <div><h3>Gone from the clean copy</h3><ul id="removedList"></ul></div>
+    <div><h3>Still in the clean copy</h3><ul id="keptList"></ul></div>
   </div>
   <div class="actions">
     <button class="btn" id="dlClean">⬇ Download clean file</button>
-    <button class="btn ghost" id="dlReport">⬇ Report (.md)</button>
-    <button class="btn ghost" id="dlJson">⬇ Report (.json)</button>
+    <button class="btn ghost" id="dlReport">⬇ Summary (.md)</button>
+    <button class="btn ghost" id="dlJson">⬇ Summary (.json)</button>
     <button class="btn ghost" id="againBtn">Check another file</button>
   </div>
   <p class="sub" id="reportNotes" style="margin-top:14px"></p>
 </section>
 
 <section class="grid3">
-  <div class="mini"><h3>How extraction works</h3><p>The web tool parses EXIF/TIFF, XMP, PNG text chunks, PDF info dictionaries, Office document properties and ID3 tags directly in JavaScript. The companion Python engine in the repo does the same server-side or from the CLI, and merges <b>ExifTool</b> output automatically when ExifTool is installed.</p></div>
-  <div class="mini"><h3>What sanitisation guarantees</h3><ul><li>Original file is never modified</li><li>Image pixels / document body stay byte-identical</li><li>PDF edits preserve byte length, so cross-references stay valid</li><li>Clean copy is re-scanned before you download it</li></ul></div>
-  <div class="mini"><h3>Honest limits</h3><ul><li>Password-protected or encrypted files can't be read</li><li>Metadata inside compressed PDF object streams isn't parsed</li><li>Visible content (text in the document) is not metadata and stays</li><li>GPS only appears if the camera saved it</li></ul></div>
+  <div class="mini"><h3>For the curious: how it works</h3><p>Your browser reads the file directly — photo details (EXIF), PDF and Office document properties, MP3 tags and more. Nothing is sent anywhere. There is also a Python version in the code repo for people who prefer a command line or an API; it can use <b>ExifTool</b> too, if that is installed.</p></div>
+  <div class="mini"><h3>What stays the same</h3><ul><li>Your original file is never changed</li><li>The photo itself, and the words in your document, stay exactly as they were</li><li>Only the hidden details you ticked are removed</li><li>We check the clean copy before you download it</li></ul></div>
+  <div class="mini"><h3>What it can’t do</h3><ul><li>It can’t open password-protected files</li><li>Some PDFs hide details in a compressed corner we can’t read yet</li><li>Words you can see in the document are not hidden details — they stay</li><li>A photo only has a location if the camera saved one</li></ul></div>
 </section>
 
 <footer>
@@ -187,13 +209,13 @@ const concat=parts=>{let n=parts.reduce((a,p)=>a+p.length,0),o=new Uint8Array(n)
 const fmtSize=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB";
 const CATS=["location","identity","organisation","device","time","software","content","technical"];
 const WHY={location:"Reveals where the file was created — often a home, office or exact spot on a map.",
-identity:"Identifies a person by name, account or contact detail.",
-organisation:"Names the company or team behind the file — useful for targeted phishing.",
-device:"Identifies the exact device; serial numbers can link files to one owner.",
-time:"Shows when the file was created or edited — builds a timeline of activity.",
-software:"Reveals tools and versions used — hints at systems worth attacking.",
-content:"Describes or previews the content, sometimes including deleted or cropped material.",
-technical:"Harmless technical detail needed to display the file correctly."};
+identity:"This can point to a real person — a name, account or contact detail.",
+organisation:"This names the company or team behind the file.",
+device:"This identifies the exact phone or camera. Serial numbers can link files to one owner.",
+time:"This shows when the file was made or edited.",
+software:"This shows which apps were used, and which version.",
+content:"This describes what is in the file — sometimes even parts that were deleted or cropped out.",
+technical:"A harmless technical detail the file needs to display properly."};
 const SEV_W={critical:35,high:20,medium:10,low:4,info:0};
 let _fid=0;
 function field(key,label,value,category,severity,source,removable=true){
@@ -205,7 +227,7 @@ function riskOf(fields){
   score=Math.min(100,score);
   const level=score>=60?"CRITICAL":score>=35?"HIGH":score>=15?"MEDIUM":score>0?"LOW":"CLEAN";
   const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([c,n])=>n+" "+c).join(", ");
-  return{score,level,summary:score===0?"No sensitive metadata found in this file.":"Sensitive fields by category: "+top+"." };
+  return{score,level,summary:score===0?"No private details found in this file. It looks safe to share.":"Private details found: "+top+"." };
 }
 function scanValuePatterns(fields){
   const extra=[];
@@ -820,13 +842,13 @@ function buildSampleTIFF(){
   const entries={
     ifd0:[{tag:0x010F,type:2,count:6,raw:ascii("Canon")},{tag:0x0110,type:2,count:14,raw:ascii("Canon EOS R5")},
       {tag:0x0131,type:2,count:16,raw:ascii("Adobe Lightroom")},{tag:0x0132,type:2,count:20,raw:ascii("2026:12:20 18:42:10")},
-      {tag:0x013B,type:2,count:17,raw:ascii("Nikhil Kumar Jha")},{tag:0x8298,type:2,count:16,raw:ascii("© Nikhil Jha")}],
+      {tag:0x013B,type:2,count:17,raw:ascii("A. Sharma")},{tag:0x8298,type:2,count:16,raw:ascii("© A. Sharma")}],
     exif:[{tag:0x9003,type:2,count:20,raw:ascii("2026:12:20 18:40:02")},
-      {tag:0xA430,type:2,count:17,raw:ascii("Nikhil Kumar Jha")},
+      {tag:0xA430,type:2,count:17,raw:ascii("A. Sharma")},
       {tag:0xA431,type:2,count:13,raw:ascii("SN-8842-9917")},
-      {tag:0x9286,type:7,count:32,raw:concat([ascii("ASCII").subarray(0,5),new Uint8Array([0,0,0]),ascii("Shot at home, Rohini")])}],
-    gps:[{tag:1,type:2,count:2,raw:ascii("N")},{tag:2,type:5,count:3,raw:rationals([[28,1],[36,1],[5022,100]])},
-      {tag:3,type:2,count:2,raw:ascii("E")},{tag:4,type:5,count:3,raw:rationals([[77,1],[12,1],[3240,100]])},
+      {tag:0x9286,type:7,count:32,raw:concat([ascii("ASCII").subarray(0,5),new Uint8Array([0,0,0]),ascii("Shot at home, Demo City")])}],
+    gps:[{tag:1,type:2,count:2,raw:ascii("N")},{tag:2,type:5,count:3,raw:rationals([[19,1],[4,1],[3360,100]])},
+      {tag:3,type:2,count:2,raw:ascii("E")},{tag:4,type:5,count:3,raw:rationals([[72,1],[52,1],[3960,100]])},
       {tag:6,type:5,count:1,raw:rationals([[216,1]])}]};
   for(const k in entries)for(const e of entries[k])e.count=e.type===5?e.raw.length/8:e.raw.length;
   return rebuildTIFF({...entries,thumb:false,le:true},new Set());
@@ -844,8 +866,8 @@ function samplePhoto(){
 }
 function sampleDoc(){
   const enc=new TextEncoder();
-  const core='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Q4 Salary Revision Plan</dc:title><dc:creator>Nikhil Kumar Jha</dc:creator><cp:lastModifiedBy>Priya Sharma</cp:lastModifiedBy><cp:keywords>salary, confidential</cp:keywords><dcterms:created xsi:type="dcterms:W3CDTF">2026-12-18T10:24:00Z</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-24T21:07:00Z</dcterms:modified><cp:revision>14</cp:revision></cp:coreProperties>';
-  const app='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Microsoft Office Word</Application><Company>Acme Consulting Pvt Ltd</Company><Manager>Rahul Verma</Manager><Template>C:\\Users\\nikhil.jha\\Templates\\Internal.dotx</Template><TotalTime>187</TotalTime><Pages>6</Pages><Words>2140</Words></Properties>';
+  const core='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Q4 Salary Revision Plan</dc:title><dc:creator>A. Sharma</dc:creator><cp:lastModifiedBy>Priya Sharma</cp:lastModifiedBy><cp:keywords>salary, confidential</cp:keywords><dcterms:created xsi:type="dcterms:W3CDTF">2026-12-18T10:24:00Z</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-24T21:07:00Z</dcterms:modified><cp:revision>14</cp:revision></cp:coreProperties>';
+  const app='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Microsoft Office Word</Application><Company>Acme Consulting Pvt Ltd</Company><Manager>Rahul Verma</Manager><Template>C:\\Users\\demo\\Templates\\Internal.dotx</Template><TotalTime>187</TotalTime><Pages>6</Pages><Words>2140</Words></Properties>';
   const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Sample document body. Metadata lives in docProps, not here.</w:t></w:r></w:p></w:body></w:document>';
   const types='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>';
   const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>';
@@ -865,7 +887,7 @@ function samplePDF(){
     "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
     "<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream",
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-    "<< /Title (Q4 Business Review - Internal) /Author (Nikhil Kumar Jha) /Creator (Microsoft Word) /Producer (Acme PDF Engine 4.2) /Subject (Internal review, do not circulate) /Keywords (revenue, headcount, confidential) /CreationDate (D:20261218102400+05'30') /ModDate (D:20261224210700+05'30') >>"];
+    "<< /Title (Q4 Business Review - Internal) /Author (A. Sharma) /Creator (Microsoft Word) /Producer (Acme PDF Engine 4.2) /Subject (Internal review, do not circulate) /Keywords (revenue, headcount, confidential) /CreationDate (D:20261218102400+05'30') /ModDate (D:20261224210700+05'30') >>"];
   let pdf="%PDF-1.4\n";const offsets=[];
   objs.forEach((o,i)=>{offsets.push(pdf.length);pdf+=(i+1)+" 0 obj\n"+o+"\nendobj\n"});
   const xref=pdf.length;
@@ -880,14 +902,14 @@ let current=null,cleaned=null;
 const RISK_COLOR={CRITICAL:"#f87171",HIGH:"#fb923c",MEDIUM:"#fbbf24",LOW:"#38bdf8",CLEAN:"#4ade80"};
 function setStatus(t){$("#status").textContent=t||""}
 async function handleFile(name,bytes,lastModified){
-  setStatus("Extracting metadata from "+name+" …");
+  setStatus("Looking inside "+name+" …");
   try{
     const res=await extractAll(bytes,name,lastModified);
     current={name,bytes,...res};cleaned=null;
     renderResults();setStatus("");
     $("#report").classList.add("hidden");
     $("#results").scrollIntoView({behavior:"smooth",block:"start"});
-  }catch(err){setStatus("Could not read that file: "+err.message)}
+  }catch(err){setStatus("Sorry, we could not read that file: "+err.message)}
 }
 function renderResults(){
   const{fields,risk,format,sha256,size,name}=current;
@@ -896,23 +918,30 @@ function renderResults(){
   $("#fileKv").innerHTML=
     "<div><dt>Format</dt><dd>"+esc(format.toUpperCase())+"</dd></div>"+
     "<div><dt>Size</dt><dd>"+fmtSize(size)+"</dd></div>"+
-    "<div><dt>Fields extracted</dt><dd>"+fields.length+"</dd></div>"+
-    "<div><dt>Sensitive fields</dt><dd>"+fields.filter(f=>f.severity!=="info").length+"</dd></div>"+
+    "<div><dt>Hidden details found</dt><dd>"+fields.length+"</dd></div>"+
+    "<div><dt>Private details</dt><dd>"+fields.filter(f=>f.severity!=="info").length+"</dd></div>"+
     (sha256?"<div><dt>SHA-256</dt><dd title='"+sha256+"'>"+sha256.slice(0,16)+"…</dd></div>":"");
   $("#riskScore").textContent=risk.score;
   $("#riskScore").style.color=RISK_COLOR[risk.level];
-  $("#riskLevel").textContent=risk.level+" PRIVACY RISK";
+  $("#riskLevel").textContent=risk.level==="CLEAN"?"LOOKS CLEAN":risk.level+" RISK IF YOU SHARE IT";
   $("#riskLevel").style.color=RISK_COLOR[risk.level];
   $("#riskBar").style.width=risk.score+"%";
   $("#riskBar").style.background=RISK_COLOR[risk.level];
   $("#riskSummary").textContent=risk.summary;
+  const priv=fields.filter(f=>f.severity!=="info");
+  const hasLoc=priv.some(f=>f.category==="location"), hasWho=priv.some(f=>f.category==="identity"||f.category==="organisation");
+  $("#plainMeaning").innerHTML=priv.length
+    ? "<b>Iska matlab hai:</b> is file ko aise hi bhejoge to saamne wala "+priv.length+" chhupi jaankari dekh sakta hai"+
+      (hasLoc?" — isme ye bhi hai ki ye file kahan bani thi":"")+(hasWho?", aur kisne banayi thi":"")+
+      ". Neeche tick ki hui jaankari hata doge, to saaf copy me ye sab nahi jayega."
+    : "<b>Iska matlab hai:</b> is file me chhupi private jaankari nahi mili — ise aise hi bhej sakte ho.";
   const wrap=$("#fieldsWrap");wrap.innerHTML="";
   for(const cat of CATS){
     const list=fields.filter(f=>f.category===cat);
     if(!list.length)continue;
     const head=document.createElement("div");head.className="cat";
-    head.innerHTML="<h3>"+cat+"</h3><span class='cnt'>"+list.length+" field"+(list.length>1?"s":"")+"</span>"+
-      "<button data-cat='"+cat+"'>toggle all</button>";
+    head.innerHTML="<h3>"+cat+"</h3><span class='cnt'>"+list.length+" detail"+(list.length>1?"s":"")+"</span>"+
+      "<button data-cat='"+cat+"'>tick / untick all</button>";
     wrap.appendChild(head);
     for(const f of list){
       const row=document.createElement("label");row.className="field";
@@ -942,7 +971,7 @@ function selectedKeys(){
 }
 function updateSelNote(){
   const n=selectedKeys().size;
-  $("#selNote").textContent=n?n+" field"+(n>1?"s":"")+" selected for removal. Original file stays untouched.":"Select at least one field to remove.";
+  $("#selNote").textContent=n?n+" detail"+(n>1?"s":"")+" will be removed. Your original file stays untouched.":"Tick at least one detail to remove.";
   $("#sanitiseBtn").disabled=n===0;
 }
 $("#selAll").addEventListener("click",()=>{
@@ -956,18 +985,28 @@ $("#selNone").addEventListener("click",()=>{
 $("#sanitiseBtn").addEventListener("click",async()=>{
   if(!current)return;
   const removeKeys=selectedKeys();
-  setStatus("Sanitising and re-scanning the clean copy …");
+  setStatus("Removing the ticked details, then checking the clean copy …");
   try{
     const{bytes,notes}=await sanitiseAll(current.bytes,current.name,current.format,removeKeys);
     const rename=removeKeys.has("file:name");
     const ext=current.name.includes(".")?"."+current.name.split(".").pop():"";
     const cleanName=rename?"clean-file"+ext:current.name.replace(/(\.[^.]+)?$/,"-clean$1");
     const after=await extractAll(bytes,cleanName,null);
-    // derived pattern fields (email/phone/path found inside a parent field)
-    // count as removed when their parent field is removed
-    const isRemoved=f=>removeKeys.has(f.key)||[...removeKeys].some(k=>f.key.startsWith(k+":"));
-    const removed=current.fields.filter(isRemoved);
-    const kept=current.fields.filter(f=>!isRemoved(f)).map(f=>
+    // Removed/Kept come from the re-scan, not from the selection: derived
+    // pattern fields (email/phone/path inside a parent) and whole-container
+    // strips (XMP packet, JPEG comment) are gone in the clean copy even when
+    // they were never individually selected, and a selected field that
+    // survived is honestly listed under Kept next to the residual warning.
+    const afterByKey=new Map(after.fields.map(f=>[f.key,f]));
+    const isGone=f=>{
+      if(f.key==="file:name")return removeKeys.has(f.key);
+      const a=afterByKey.get(f.key);
+      if(!a)return true;
+      // blanked in place (e.g. PDF info values): was sensitive, now empty
+      return f.severity!=="info"&&(a.severity==="info"||!String(a.value).trim());
+    };
+    const removed=current.fields.filter(isGone);
+    const kept=current.fields.filter(f=>!isGone(f)).map(f=>
       f.key==="file:size"?{...f,value:fmtSize(bytes.length)+" (clean copy)"}:f);
     // verification: selected keys (except file:name, replaced) must be absent in re-scan
     const afterKeys=new Set(after.fields.map(f=>f.key));
@@ -976,7 +1015,7 @@ $("#sanitiseBtn").addEventListener("click",async()=>{
     cleaned={bytes,name:cleanName,removed,kept,notes,after,residual,removeKeys};
     renderReport();setStatus("");
     $("#report").scrollIntoView({behavior:"smooth",block:"start"});
-  }catch(err){setStatus("Sanitisation failed: "+err.message)}
+  }catch(err){setStatus("That did not work: "+err.message)}
 });
 function renderReport(){
   const{after,removed,kept,notes,residual,name,bytes}=cleaned;
@@ -989,12 +1028,12 @@ function renderReport(){
   const vb=$("#verifyBox");
   if(residual.length){
     vb.className="verify warn";
-    vb.innerHTML="⚠ <b>Verification:</b> re-scan still finds "+residual.length+" selected field(s) ("+
-      residual.map(esc).join(", ")+"). Some containers are stripped as a whole or not at all — see notes below. Nothing is hidden from you.";
+    vb.innerHTML="⚠ <b>Honest check:</b> we looked again and "+residual.length+" ticked detail(s) are still there ("+
+      residual.map(esc).join(", ")+"). Some parts of a file can only be removed as a whole, or not at all — see the notes below. We would rather tell you than hide it.";
   }else{
     vb.className="verify";
-    vb.innerHTML="✓ <b>Verified:</b> the clean copy was re-scanned and none of the "+removed.length+
-      " selected field(s) remain. "+(after.risk.score>0?"Remaining risk comes only from fields you chose to keep.":"This file is now clean.");
+    vb.innerHTML="✓ <b>Checked:</b> we looked inside the clean copy again, and none of the "+removed.length+
+      " detail(s) listed as gone are still there. "+(after.risk.score>0?"Anything left is only what is listed as still in the copy.":"This file is clean now.");
   }
   $("#removedList").innerHTML=removed.length?removed.map(f=>"<li><b>"+esc(f.label)+"</b> — "+esc(f.value)+"</li>").join(""):"<li>Nothing</li>";
   $("#keptList").innerHTML=kept.length?kept.map(f=>"<li><b>"+esc(f.label)+"</b> — "+esc(f.value)+"</li>").join(""):"<li>Nothing</li>";
